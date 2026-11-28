@@ -12,6 +12,7 @@ import { AnnotateSheet } from "./RecentGames";
 import { HeroAvatar } from "@/components/ui";
 import { personal, usePersonal, type Player } from "@/lib/client/store";
 import { LANES, type Hero, type Lane, type Role } from "@/lib/domain";
+import { META_PAR_ROLE } from "@/data/reference/coaching";
 
 const ROLE_OF_LANE: Record<Lane, Role> = { exp: "Fighter", jungle: "Assassin", mid: "Mage", roam: "Tank", gold: "Marksman" };
 
@@ -30,9 +31,12 @@ export function HeroPicker({ player, heroes, value, onChange }: { player: Player
   const idx = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes]);
   const suggestions = useMemo(() => {
     const recent = me.matches.filter((m) => (m.player ?? "moi") === player.id).map((m) => m.hero);
-    const pool = Object.values(player.pool).flat();
-    return [...new Set([value, ...recent, ...pool].filter(Boolean) as string[])].slice(0, 8).map((s) => idx.get(s)).filter((h): h is Hero => !!h);
-  }, [me.matches, player, value, idx]);
+    // Lane choisie dans le Draft : son pool d'abord, puis les héros méta de cette lane.
+    const lane = me.prefs.rolesDraft?.[player.id] ?? null;
+    const pool = lane ? [...(player.pool[lane] ?? []), ...Object.values(player.pool).flat()] : Object.values(player.pool).flat();
+    const meta = lane ? (META_PAR_ROLE[lane] ?? []) : [];
+    return [...new Set([value, ...recent, ...pool, ...meta].filter(Boolean) as string[])].slice(0, 8).map((s) => idx.get(s)).filter((h): h is Hero => !!h);
+  }, [me.matches, me.prefs.rolesDraft, player, value, idx]);
   const found = q.trim().length >= 2 ? heroes.filter((h) => h.name.toLowerCase().includes(q.trim().toLowerCase())).slice(0, 6) : [];
   const list = found.length ? found : suggestions;
   return (

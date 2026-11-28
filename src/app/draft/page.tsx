@@ -6,7 +6,8 @@ export const metadata: Metadata = { title: "Simulateur de draft" };
 export default function DraftPage() {
   return (
     <>
-      <h1 className="h-display mb-3 text-[26px] leading-tight">Draft</h1>
+      {/* Titre pour les lecteurs d'écran : à l'écran, l'onglet « Draft » suffit (plus de place pour le plateau). */}
+      <h1 className="sr-only">Draft</h1>
       <DraftView />
     </>
   );

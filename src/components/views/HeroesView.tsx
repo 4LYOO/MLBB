@@ -1,12 +1,12 @@
 "use client";
 import Link from "next/link";
-import { AVerifier, HeroAvatar, PageHeader, RoleBadge } from "@/components/ui";
+import { HeroAvatar, PageHeader } from "@/components/ui";
 import { useData } from "@/lib/client/data";
 import { usePersonal } from "@/lib/client/store";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { DataGate } from "./Loading";
-import { LANE_FR, ROLES, ROLE_FR } from "@/lib/domain";
+import { LANE_FR, ROLES, ROLE_COLOR, ROLE_FR, type Role } from "@/lib/domain";
 
 
 export function HeroesView() {
@@ -38,15 +38,22 @@ function Inner() {
           </Link>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+      {/* 3 héros par ligne sur iPhone : plus de héros visibles d'un coup d'œil */}
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 xl:grid-cols-7">
         {heroes.map((h) => (
-          <Link key={h.slug} href={`/heros/${h.slug}`} className="card group flex flex-col items-center gap-2 p-3 text-center transition hover:-translate-y-0.5 hover:border-primary/60">
-            <HeroAvatar hero={h} size={64} className="transition group-hover:ring-2 group-hover:ring-gold" />
-            <p className="font-semibold">
-              {h.name} {favs.has(h.slug) && <span className="text-gold">♥</span>} {h.aVerifier && <AVerifier />}
+          <Link key={h.slug} href={`/heros/${h.slug}`} className="card group flex min-w-0 flex-col items-center gap-1.5 rounded-[24px] px-1.5 pb-2.5 pt-3 text-center">
+            <HeroAvatar hero={h} size={60} />
+            <p className="w-full truncate text-sm font-semibold">
+              {h.name} {favs.has(h.slug) && <span className="text-gold">♥</span>}
             </p>
-            <div className="flex flex-wrap justify-center gap-1">{h.roles.map((r) => <RoleBadge key={r} role={r} />)}</div>
-            <p className="text-[11px] text-muted">{h.lanes.map((l) => LANE_FR[l]).join(" · ") || "Profil incomplet"}</p>
+            <p className="flex items-center gap-1 text-[10px] leading-none">
+              {h.roles.map((r) => (
+                <span key={r} style={{ color: ROLE_COLOR[r as Role] }}>
+                  {ROLE_FR[r as Role]}
+                </span>
+              ))}
+            </p>
+            <p className="w-full truncate text-[10px] text-muted">{h.lanes.map((l) => LANE_FR[l].replace(" Lane", "")).join(" · ") || "Profil incomplet"}</p>
           </Link>
         ))}
       </div>

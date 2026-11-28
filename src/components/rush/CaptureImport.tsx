@@ -96,7 +96,7 @@ export function CaptureImport({ heroes }: { heroes: Hero[] }) {
             <input ref={endRef} type="file" accept="image/*" className="hidden" onChange={(e) => run(e.target.files?.[0], (text) => setEndGame({ text }))} />
           </label>
           <label className="btn-ghost min-h-14 cursor-pointer text-[15px]">
-            <Camera size={18} /> Stats de héros
+            <Camera size={18} /> Stats héros
             <input ref={statsRef} type="file" accept="image/*" className="hidden" onChange={(e) => run(e.target.files?.[0], (text) => setHeroStats({ text, who: statsWho }))} />
           </label>
         </div>

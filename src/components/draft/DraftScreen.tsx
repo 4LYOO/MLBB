@@ -95,6 +95,8 @@ export function DraftScreen(p: DraftScreenProps) {
   const [owners, setOwners] = useState<Owner[]>(["moi", "elle", null, null, null]);
   // Emplacement dont le menu « qui joue ici ? » est ouvert.
   const [ownerMenu, setOwnerMenu] = useState<number | null>(null);
+  // Carte « Nos rôles » : null = automatique (ouverte tant qu'un rôle manque, repliée ensuite).
+  const [rolesOpen, setRolesOpen] = useState<boolean | null>(null);
   const [roleFilter, setRoleFilter] = useState("");
   const [q, setQ] = useState("");
   const [pregame, setPregame] = useState(false);
@@ -534,44 +536,71 @@ export function DraftScreen(p: DraftScreenProps) {
       {msg && <p className="text-sm text-good">{msg}</p>}
       {!stats.length && <Notice tone="warn">Pas de statistiques pour {RANK_FR[rank]} : score fondé sur la composition, les counters et vos pools. {p.statsLabel}</Notice>}
 
-      {/* 1 bis. Nos rôles : à remplir en arrivant en partie */}
-      <section className="card space-y-2 p-2.5">
-        <div className="flex items-center gap-2">
-          <p className="flex-1 text-sm font-bold">Nos rôles</p>
-          <div className="flex rounded-full bg-white/5 p-0.5 text-sm">
-            {[false, true].map((v) => (
-              <button key={String(v)} onClick={() => personal.setPref("duo", v)} className={clsx("min-h-9 rounded-full px-3 transition-colors duration-150", duo === v ? "glass-pill font-semibold" : "text-muted")}>
-                {v ? "Duo" : "Solo"}
-              </button>
-            ))}
-          </div>
-        </div>
-        {(duo ? (["moi", "elle"] as const) : (["moi"] as const)).map((o) => (
-          <div key={o} className="flex items-center gap-1.5">
-            <span className={clsx("w-16 shrink-0 truncate text-xs font-bold", o === "moi" ? "text-primary" : "text-[#e66767]")}>{playerName(o)}</span>
-            {LANES.map((l) => {
-              const on = roles[o] === l;
-              const c = ROLE_COLOR[ROLE_OF_LANE[l]];
-              return (
-                <button
-                  key={l}
-                  onClick={() => {
-                    personal.setRoleDraft(o, on ? null : l);
-                    // Une lane par joueur : si l'autre l'avait, on la lui retire.
-                    const other = o === "moi" ? "elle" : "moi";
-                    if (!on && roles[other] === l) personal.setRoleDraft(other, null);
-                  }}
-                  aria-pressed={on}
-                  className="min-h-10 flex-1 rounded-2xl border text-[11px] font-bold transition-colors duration-150"
-                  style={on ? { background: c, borderColor: c, color: "#000" } : { borderColor: `${c}66`, color: c }}
-                >
-                  {LANE_SHORT[l]}
+      {/* 1 bis. Nos rôles : à remplir en arrivant en partie, puis repliés en une ligne */}
+      {(() => {
+        const who = duo ? (["moi", "elle"] as const) : (["moi"] as const);
+        const allSet = who.every((o) => roles[o]);
+        const open = rolesOpen ?? !allSet;
+        const color = (o: "moi" | "elle") => (o === "moi" ? "text-primary" : "text-[#e66767]");
+        if (!open)
+          return (
+            <button className="card flex min-h-12 w-full items-center gap-2 px-3 text-left" onClick={() => setRolesOpen(true)} aria-label="Modifier nos rôles">
+              {who.map((o) => (
+                <span key={o} className="flex min-w-0 items-center gap-1.5 text-sm">
+                  <span className={clsx("truncate font-bold", color(o))}>{playerName(o)}</span>
+                  <span className="rounded-full px-2 py-0.5 text-[11px] font-bold text-black" style={{ background: ROLE_COLOR[ROLE_OF_LANE[roles[o]!]] }}>
+                    {LANE_SHORT[roles[o]!]}
+                  </span>
+                </span>
+              ))}
+              <span className="ml-auto shrink-0 text-xs text-muted">{duo ? "Duo" : "Solo"} · Modifier</span>
+            </button>
+          );
+        return (
+          <section className="card space-y-2 p-2.5">
+            <div className="flex items-center gap-2">
+              <p className="flex-1 text-sm font-bold">Nos rôles</p>
+              <div className="flex rounded-full bg-white/5 p-0.5 text-sm">
+                {[false, true].map((v) => (
+                  <button key={String(v)} onClick={() => personal.setPref("duo", v)} className={clsx("min-h-9 rounded-full px-3 transition-colors duration-150", duo === v ? "glass-pill font-semibold" : "text-muted")}>
+                    {v ? "Duo" : "Solo"}
+                  </button>
+                ))}
+              </div>
+              {allSet && (
+                <button className="btn-ghost min-h-9 px-3 text-xs" onClick={() => setRolesOpen(false)}>
+                  OK
                 </button>
-              );
-            })}
-          </div>
-        ))}
-      </section>
+              )}
+            </div>
+            {who.map((o) => (
+              <div key={o} className="flex items-center gap-1.5">
+                <span className={clsx("w-14 shrink-0 break-words text-[11px] font-bold leading-tight", color(o))}>{playerName(o)}</span>
+                {LANES.map((l) => {
+                  const on = roles[o] === l;
+                  const c = ROLE_COLOR[ROLE_OF_LANE[l]];
+                  return (
+                    <button
+                      key={l}
+                      onClick={() => {
+                        personal.setRoleDraft(o, on ? null : l);
+                        // Une lane par joueur : si l'autre l'avait, on la lui retire.
+                        const other = o === "moi" ? "elle" : "moi";
+                        if (!on && roles[other] === l) personal.setRoleDraft(other, null);
+                      }}
+                      aria-pressed={on}
+                      className="min-h-10 flex-1 rounded-2xl border text-[11px] font-bold transition-colors duration-150"
+                      style={on ? { background: c, borderColor: c, color: "#000" } : { borderColor: `${c}66`, color: c }}
+                    >
+                      {LANE_SHORT[l]}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </section>
+        );
+      })()}
 
       {/* 2. Plateau */}
       <div ref={boardRef} className="grid scroll-mt-20 grid-cols-2 gap-2">
