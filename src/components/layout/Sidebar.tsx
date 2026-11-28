@@ -7,6 +7,7 @@ import clsx from "clsx";
 import { MORE, NAV, TABS, isActive } from "./nav";
 import { SearchButton } from "./CommandPalette";
 import { PatchBadge } from "./PatchBadge";
+import { TabBar } from "./TabBar";
 
 function Logo({ small = false }: { small?: boolean }) {
   return (
@@ -71,25 +72,8 @@ export function Sidebar() {
         </div>
       </header>
 
-      {/* iPhone : barre d'onglets flottante en verre (au-dessus de la barre d'accueil) */}
-      <nav className="glass-strong fixed inset-x-3 bottom-[calc(var(--safe-bottom)+8px)] z-40 mx-auto max-w-md rounded-[30px] p-1.5 lg:hidden" aria-label="Onglets">
-        <div className="grid grid-cols-5 gap-1">
-          {TABS.map(({ href, short, icon: Icon }) => {
-            const on = isActive(path, href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={on ? "page" : undefined}
-                className={clsx("flex min-h-[54px] flex-col items-center justify-center gap-0.5 rounded-[24px] text-[11px] font-semibold transition-colors duration-150", on ? "glass-pill text-gold" : "text-muted")}
-              >
-                <Icon size={23} strokeWidth={on ? 2.4 : 1.9} />
-                {short}
-              </Link>
-            );
-          })}
-        </div>
-      </nav>
+      {/* iPhone : barre d'onglets Liquid Glass (pastille qui glisse, glissement du doigt) */}
+      <TabBar />
 
       {/* Menu « Plus » : toutes les autres pages */}
       {more && (

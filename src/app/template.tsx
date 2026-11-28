@@ -1,7 +1,15 @@
+"use client";
 /**
- * Enveloppe de chaque page : fondu + léger glissement à l'arrivée (150 ms),
- * pour des changements d'onglet plus fluides.
+ * Enveloppe de chaque page : elle glisse depuis la droite ou la gauche selon le sens
+ * de navigation (onglet suivant / précédent, sous-page / retour), sinon simple fondu.
  */
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { directionTo, rememberPath } from "@/components/layout/navDirection";
+
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <div className="animate-fade-in">{children}</div>;
+  const path = usePathname();
+  const [dir] = useState(() => directionTo(path));
+  useEffect(() => rememberPath(path), [path]);
+  return <div className={dir === "forward" ? "animate-page-from-right" : dir === "back" ? "animate-page-from-left" : "animate-fade-in"}>{children}</div>;
 }
