@@ -12,7 +12,9 @@ import { TabBar } from "./TabBar";
 function Logo({ small = false }: { small?: boolean }) {
   return (
     <Link href="/" className="flex min-h-11 items-center gap-2" aria-label="Accueil (Draft)">
-      <span className={clsx("grid place-items-center rounded-[14px] bg-gradient-to-b from-white to-[#cfd6ff] font-black text-black shadow-[inset_0_1px_0_white,0_6px_16px_-6px_rgba(107,140,255,0.8)]", small ? "h-8 w-8 text-[11px]" : "h-10 w-10 text-sm")}>ML</span>
+      {/* Même visuel que l'icône de l'app sur l'écran d'accueil (assets/app-icon.svg) */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/icon-192.png`} alt="" className={clsx("shadow-[0_0_0_0.5px_rgba(255,255,255,0.18),0_6px_16px_-6px_rgba(0,0,0,0.8)]", small ? "h-9 w-9 rounded-[10px]" : "h-10 w-10 rounded-[12px]")} />
       {!small && (
         <span className="leading-tight">
           <span className="h-display block text-lg text-ink">MLBB Companion</span>

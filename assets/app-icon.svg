@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c30"/><stop offset="1" stop-color="#101012"/></linearGradient>
+<radialGradient id="gloss" cx="0.5" cy="0" r="0.8"><stop offset="0" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f6"/><stop offset="1" stop-color="#94949b"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity=".6"/></filter>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/><rect width="1024" height="1024" fill="url(#gloss)"/><g filter="url(#sh)" fill="url(#g)"><g transform="translate(512 140) scale(0.8) translate(-512 -176)"><path d="M512 176 L770 270 V500 C770 664 660 776 512 852 C364 776 254 664 254 500 V270 Z"/><path fill="#18181b" d="M512 352 L548 436 L640 444 L570 504 L592 594 L512 546 L432 594 L454 504 L384 444 L476 436 Z"/></g>
+<text x="512" y="842" text-anchor="middle" font-family="-apple-system, 'SF Pro Display', Helvetica, Arial, sans-serif" font-weight="800" font-size="104" letter-spacing="26">MLBB</text></g></svg>
