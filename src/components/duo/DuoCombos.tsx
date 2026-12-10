@@ -3,7 +3,7 @@
  * Onglet Duo : vos meilleurs combos (à partir de vos pools), héros à apprendre,
  * ordre de pick, bans et plan de jeu expliqué.
  */
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
 import { Ban, GraduationCap, Sparkles, Swords } from "lucide-react";
@@ -14,9 +14,44 @@ import { DEFAULT_RANK, statsContext } from "@/lib/data/views";
 import { comboMap } from "@/lib/engine/editorial";
 import { duoCombos, heroesToLearn } from "@/lib/engine/duo";
 import { duoPairs } from "@/lib/engine/rush";
-import { LANE_FR, RANK_FR, type Lane } from "@/lib/domain";
+import { LANES, LANE_FR, RANK_FR, ROLE_COLOR, type Lane, type Role } from "@/lib/domain";
 
 const LANE_SHORT: Record<Lane, string> = { exp: "EXP", jungle: "JGL", mid: "MID", roam: "ROAM", gold: "GOLD" };
+/** Couleur d'une lane = couleur du rôle qui l'occupe habituellement (comme dans le Draft). */
+const ROLE_OF_LANE: Record<Lane, Role> = { exp: "Fighter", jungle: "Assassin", mid: "Mage", roam: "Tank", gold: "Marksman" };
+
+/** Choix de la lane d'un joueur : « Toutes » ou une lane où il a des héros. */
+function LanePicker({ label, color, lanes, value, onChange }: { label: string; color: string; lanes: Lane[]; value: Lane | null; onChange: (l: Lane | null) => void }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <span className="w-14 shrink-0 break-words text-[11px] font-bold leading-tight" style={{ color }}>
+        {label}
+      </span>
+      <div className="flex min-w-0 flex-1 gap-1" data-no-swipe>
+        <button onClick={() => onChange(null)} aria-pressed={value === null} className={clsx("min-h-9 shrink-0 rounded-2xl border px-2 text-[11px] font-bold", value === null ? "border-white/40 bg-white/15 text-ink" : "border-white/10 text-muted")}>
+          Tout
+        </button>
+        {LANES.map((l) => {
+          const on = value === l;
+          const has = lanes.includes(l);
+          const c = ROLE_COLOR[ROLE_OF_LANE[l]];
+          return (
+            <button
+              key={l}
+              disabled={!has}
+              onClick={() => onChange(on ? null : l)}
+              aria-pressed={on}
+              className="min-h-9 min-w-0 flex-1 rounded-2xl border px-0.5 text-[10px] font-bold disabled:opacity-25"
+              style={on ? { background: c, borderColor: c, color: "#000" } : { borderColor: `${c}66`, color: c }}
+            >
+              {LANE_SHORT[l]}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function DuoCombos() {
   const { model } = useData();
@@ -42,7 +77,18 @@ export function DuoCombos() {
       records,
     };
   }, [model, pools, me.matches]);
-  const combos = useMemo(() => duoCombos(input, 6), [input]);
+  // Lanes choisies (par défaut : les rôles du Draft s'ils sont renseignés).
+  const lanesOf = (pool: Partial<Record<Lane, string[]>>) => LANES.filter((l) => (pool[l] ?? []).length);
+  const [laneMoi, setLaneMoi] = useState<Lane | null>(() => {
+    const l = me.prefs.rolesDraft?.moi ?? null;
+    return l && lanesOf(pools.moi).includes(l) ? l : null;
+  });
+  const [laneElle, setLaneElle] = useState<Lane | null>(() => {
+    const l = me.prefs.rolesDraft?.elle ?? null;
+    return l && lanesOf(pools.elle).includes(l) ? l : null;
+  });
+  const all = useMemo(() => duoCombos(input, 1000), [input]);
+  const combos = all.filter((c) => (!laneMoi || c.laneMoi === laneMoi) && (!laneElle || c.laneElle === laneElle)).slice(0, laneMoi && laneElle ? 10 : 6);
   const learn = useMemo(() => heroesToLearn(input, 3), [input]);
   const filled = (p: object) => Object.values(p).some((l) => (l as string[]).length);
 
@@ -56,6 +102,16 @@ export function DuoCombos() {
   return (
     <>
       <Card title="Vos meilleurs combos" subtitle={`D'après vos pools · méta ${RANK_FR[DEFAULT_RANK]} · touchez un combo pour le plan de jeu`}>
+        {/* Filtre par lane : pour voir les combos d'une situation précise (ex. toi jungle, elle roam) */}
+        <div className="mb-3 space-y-1.5">
+          <LanePicker label={nom("moi")} color="var(--color-primary)" lanes={lanesOf(pools.moi)} value={laneMoi} onChange={setLaneMoi} />
+          <LanePicker label={nom("elle")} color="#e66767" lanes={lanesOf(pools.elle)} value={laneElle} onChange={setLaneElle} />
+          <p className="text-[11px] text-muted">
+            {laneMoi || laneElle
+              ? `${combos.length} combo(s) : ${laneMoi ? LANE_FR[laneMoi] : "toutes lanes"} pour ${nom("moi")}, ${laneElle ? LANE_FR[laneElle] : "toutes lanes"} pour ${nom("elle")}.`
+              : "Toutes lanes : vos 6 meilleurs combos. Choisissez une lane pour chacun pour voir tous les combos de cette situation."}
+          </p>
+        </div>
         <ul className="space-y-2">
           {combos.map((c, i) => (
             <li key={`${c.moi.slug}+${c.elle.slug}`}>
@@ -126,7 +182,11 @@ export function DuoCombos() {
             </li>
           ))}
         </ul>
-        {!combos.length && <p className="text-sm text-muted">Aucune paire possible : vos pools doivent contenir des héros dans deux lanes différentes.</p>}
+        {!combos.length && (
+          <p className="text-sm text-muted">
+            {laneMoi && laneMoi === laneElle ? "Vous ne pouvez pas jouer la même lane : choisissez deux lanes différentes." : "Aucune paire pour ces lanes : ajoutez des héros à vos pools dans ces lanes (plus bas)."}
+          </p>
+        )}
       </Card>
 
       {learn.length > 0 && (
