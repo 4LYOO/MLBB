@@ -1,8 +1,8 @@
 {
   "meta": {
-    "patch": "2.2.16a",
+    "patch": "2.2.23",
     "saison": "Season 42",
-    "dateMaj": "2026-11-08",
+    "dateMaj": "2026-12-10",
     "sources": ["Rédaction MLBB Companion", "Liens externes listés dans chaque guide"]
   },
   "guides": [
@@ -164,7 +164,7 @@
       "resume": "Les builds « méta » sont un point de départ, pas une règle.",
       "contenu": [
         "Contre beaucoup de soins (soigneurs, vampirisme, auto-soins), achète tôt un objet de réduction de soins (Sea Halberd, Dominance Ice, Glowing Wand…).",
-        "Contre des dégâts majoritairement physiques, privilégie Antique Cuirass, Blade Armor ou Twilight Armor ; contre des dégâts magiques, Athena's Shield ou Radiant Armor.",
+        "Contre des dégâts majoritairement physiques, privilégie Antique Cuirass ou Blade Armor ; contre des dégâts magiques, Athena's Shield ou Radiant Armor.",
         "Contre des tanks très résistants, ajoute de la pénétration (Malefic Roar, Divine Glaive) ou des dégâts en % des PV.",
         "Contre des boucliers, Dominance Ice limite leur efficacité.",
         "La page Builds propose un assistant adaptatif qui applique ces règles à la composition adverse choisie."

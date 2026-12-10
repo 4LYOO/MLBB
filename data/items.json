@@ -1,12 +1,17 @@
 {
   "meta": {
-    "patch": "2.2.16a",
+    "patch": "2.2.23",
     "saison": "Season 42",
-    "dateMaj": "2026-11-08",
-    "sources": ["Dossier de sources MLBB 2026 (rapport du 8 nov. 2026)", "Connaissance éditoriale MLBB Companion (à vérifier)"],
+    "dateMaj": "2026-12-10",
+    "sources": [
+      "mlbb.io (liste des 89 objets, sorts, emblèmes et talents), relevé du 10/12/2026",
+      "MLBBHub – patch notes 2.2.23",
+      "Connaissance éditoriale MLBB Companion (à vérifier)"
+    ],
     "note": "Noms, catégories et usages seulement : prix et stats des objets viennent de la synchro automatique.",
     "traductions": "Noms français des objets et des talents : traduction MLBB Companion, à vérifier (le nom officiel dans le jeu en français peut différer). Le nom anglais reste affiché en petit.",
-    "images": "Icônes des objets, sorts, emblèmes et talents : mlbb.io (adresses relevées à la main le 16/11/2026). Les images ne sont pas copiées dans le dépôt : l'iPhone les charge directement."
+    "images": "Icônes des objets, sorts, emblèmes et talents : mlbb.io (adresses relevées à la main le 16/11/2026). Les images ne sont pas copiées dans le dépôt : l'iPhone les charge directement.",
+    "retires": "Bloodlust Axe et Twilight Armor retirés le 10/12/2026 : absents de la liste actuelle des objets du jeu sur mlbb.io (à vérifier en jeu)."
   },
   "objets": [
     {
@@ -80,15 +85,6 @@
       "usage": "Synergie avec les effets à l'impact.",
       "nomFr": "Bâton d'or",
       "image": "https://mlbb.io/images/items/Golden%20Staff.png"
-    },
-    {
-      "slug": "bloodlust-axe",
-      "nom": "Bloodlust Axe",
-      "categorie": "attack",
-      "tags": ["spellvamp", "cdr"],
-      "usage": "Sustain via vampirisme de sort pour combattants.",
-      "nomFr": "Hache sanguinaire",
-      "image": null
     },
     {
       "slug": "hunter-strike",
@@ -302,7 +298,7 @@
       "nom": "Antique Cuirass",
       "categorie": "defense",
       "tags": ["physdef", "hp"],
-      "usage": "Réduit l'attaque physique des ennemis touchés.",
+      "usage": "Réduit l'attaque physique des ennemis touchés. Renforcée en 2.2.23 (Deter : −8 % de dégâts physiques).",
       "nomFr": "Cuirasse antique",
       "image": "https://mlbb.io/images/items/Antique%20Cuirass.png"
     },
@@ -406,15 +402,6 @@
       "image": "https://mlbb.io/images/items/Thunder%20Belt.png"
     },
     {
-      "slug": "twilight-armor",
-      "nom": "Twilight Armor",
-      "categorie": "defense",
-      "tags": ["hp", "physdef", "antiburst"],
-      "usage": "Plafonne les gros coups physiques (critiques).",
-      "nomFr": "Armure du crépuscule",
-      "image": null
-    },
-    {
       "slug": "arcane-boots",
       "nom": "Arcane Boots",
       "categorie": "movement",
@@ -515,7 +502,7 @@
       "slug": "sprint",
       "nom": "Sprint",
       "nomFr": "Sprint",
-      "usage": "Vitesse de déplacement : poursuite ou fuite.",
+      "usage": "Vitesse de déplacement : poursuite ou fuite Recharge réduite à 75 s en 2.2.23.",
       "roles": ["Fighter", "Marksman"],
       "image": "https://mlbb.io/battle_spells/Sprint.png"
     },
