@@ -91,11 +91,24 @@ export function jsonAt(text: string, start: number): unknown {
   throw new Error("JSON incomplet");
 }
 
+/**
+ * Objet de la page qui contient « initialHero » (données du héros).
+ * On ne suppose pas l'ordre des champs (mlbb.io l'a déjà changé) : on remonte jusqu'à
+ * l'accolade ouvrante de l'objet englobant, en essayant chaque « { » précédent.
+ */
 export function extractHeroPage(html: string): any | null {
   const t = rscText(html);
-  const i = t.indexOf('{"heroName":');
-  if (i < 0) return null;
-  return jsonAt(t, i);
+  const k = t.indexOf('"initialHero":');
+  if (k < 0) return null;
+  for (let i = t.lastIndexOf("{", k); i >= 0 && k - i < 300_000; i = t.lastIndexOf("{", i - 1)) {
+    try {
+      const o = jsonAt(t, i) as any;
+      if (o && typeof o === "object" && !Array.isArray(o) && o.initialHero) return o;
+    } catch {
+      /* pas le bon début d'objet : on essaie le précédent */
+    }
+  }
+  return null;
 }
 
 // ------------------------------------------------------------------ conversion vers mlbb-companion/v1
