@@ -16,7 +16,8 @@ export function TabBar() {
   const path = usePathname();
   const router = useRouter();
   const barRef = useRef<HTMLDivElement>(null);
-  const active = Math.max(0, TABS.findIndex((t) => isActive(path, t.href)));
+  // -1 : page du menu « Plus » (aucun onglet actif, la lentille est masquée)
+  const active = TABS.findIndex((t) => isActive(path, t.href));
   // Pendant un glissement du doigt : position (0..4, décimale) de la lentille ; null sinon.
   const [drag, setDrag] = useState<number | null>(null);
   const start = useRef<{ x: number; y: number; moved: boolean } | null>(null);
@@ -66,7 +67,8 @@ export function TabBar() {
     setDrag(null);
   };
 
-  const pos = drag ?? active;
+  const pos = drag ?? Math.max(0, active);
+  const lensHidden = drag == null && active < 0;
   return (
     <nav className="tabbar fixed inset-x-0 z-40 mx-auto max-w-md px-4 lg:hidden" aria-label="Onglets">
       <div
@@ -81,10 +83,10 @@ export function TabBar() {
         <span
           aria-hidden
           className={clsx("lens pointer-events-none absolute inset-y-1 left-1 rounded-full", drag != null && "lens-dragging")}
-          style={{ width: `calc((100% - 0.5rem) / ${TABS.length})`, transform: `translateX(${pos * 100}%) scale(${drag != null ? 1.08 : 1})` }}
+          style={{ width: `calc((100% - 0.5rem) / ${TABS.length})`, transform: `translateX(${pos * 100}%) scale(${drag != null ? 1.08 : 1})`, opacity: lensHidden ? 0 : 1 }}
         />
         {TABS.map(({ href, short, icon: Icon }, i) => {
-          const on = Math.round(pos) === i;
+          const on = !lensHidden && Math.round(pos) === i;
           return (
             <Link
               key={href}
