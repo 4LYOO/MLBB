@@ -176,6 +176,8 @@ export function mapHeroPage(page: any, out: Pkg, nameToSlug: (n: string) => stri
       sourceTier: h.tier ?? null,
       sourcePreviousTier: h.previous_tier ?? null,
       statisticsUpdatedAt: h.statisticsUpdatedAt ?? null,
+      // Illustration du héros (une image, servie par le site officiel) : proposée comme « skin » à afficher.
+      artwork: typeof page.artwork === "string" && /^https:\/\//.test(page.artwork) ? page.artwork : null,
     },
   });
   // Build de la communauté mis en avant par mlbb.io (un seul build, avec ses votes) + emblème le plus utilisé.

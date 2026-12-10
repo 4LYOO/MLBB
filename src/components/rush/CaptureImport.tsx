@@ -13,7 +13,7 @@ import { AVerifier, HeroAvatar, Notice } from "@/components/ui";
 import { Sheet } from "@/components/ui/Sheet";
 import { personal, usePersonal, type Player } from "@/lib/client/store";
 import { readScreenshot } from "@/lib/client/ocr";
-import { parseHeroStats, parseScoreboard, type HeroStatGuess, type ScoreRow } from "@/lib/engine/ocr";
+import { guessScope, parseFavoriteHeroes, parseHeroStats, parseProfileStats, parseScoreboard, PROFILE_STATS_FR, type ProfileStatsGuess, type Scope, type ScoreRow } from "@/lib/engine/ocr";
 import { LANES, type Hero, type Lane, type Role } from "@/lib/domain";
 import { HeroPicker } from "./RushJournal";
 import { TagPicker } from "./TagPicker";
@@ -42,6 +42,8 @@ export function CaptureImport({ heroes }: { heroes: Hero[] }) {
   const [error, setError] = useState("");
   const [endGame, setEndGame] = useState<{ text: string } | null>(null);
   const [heroStats, setHeroStats] = useState<{ text: string; who: Who } | null>(null);
+  const [profileStats, setProfileStats] = useState<{ text: string; who: Who } | null>(null);
+  const profRef = useRef<HTMLInputElement>(null);
   const [statsWho, setStatsWho] = useState<Who>("moi");
   const endRef = useRef<HTMLInputElement>(null);
   const statsRef = useRef<HTMLInputElement>(null);
@@ -60,6 +62,7 @@ export function CaptureImport({ heroes }: { heroes: Hero[] }) {
       setBusy(null);
       if (endRef.current) endRef.current.value = "";
       if (statsRef.current) statsRef.current.value = "";
+      if (profRef.current) profRef.current.value = "";
     }
   };
 
@@ -90,19 +93,25 @@ export function CaptureImport({ heroes }: { heroes: Hero[] }) {
           </span>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-2">
-          <label className="btn-primary min-h-14 cursor-pointer text-[15px]">
+        <div className="space-y-2">
+          <label className="btn-primary min-h-14 w-full cursor-pointer text-[15px]">
             <Camera size={18} /> Fin de partie
             <input ref={endRef} type="file" accept="image/*" className="hidden" onChange={(e) => run(e.target.files?.[0], (text) => setEndGame({ text }))} />
           </label>
-          <label className="btn-ghost min-h-14 cursor-pointer text-[15px]">
-            <Camera size={18} /> Stats héros
-            <input ref={statsRef} type="file" accept="image/*" className="hidden" onChange={(e) => run(e.target.files?.[0], (text) => setHeroStats({ text, who: statsWho }))} />
-          </label>
+          <div className="grid grid-cols-2 gap-2">
+            <label className="btn-ghost min-h-14 cursor-pointer px-2 text-[14px] leading-tight">
+              <Camera size={18} className="shrink-0" /> Héros favoris
+              <input ref={statsRef} type="file" accept="image/*" className="hidden" onChange={(e) => run(e.target.files?.[0], (text) => setHeroStats({ text, who: statsWho }))} />
+            </label>
+            <label className="btn-ghost min-h-14 cursor-pointer px-2 text-[14px] leading-tight">
+              <Camera size={18} className="shrink-0" /> Statistiques
+              <input ref={profRef} type="file" accept="image/*" className="hidden" onChange={(e) => run(e.target.files?.[0], (text) => setProfileStats({ text, who: statsWho }))} />
+            </label>
+          </div>
         </div>
       )}
       <div className="flex items-center gap-2 text-xs text-muted">
-        <span>Stats de héros de :</span>
+        <span>Profil de :</span>
         {(["moi", "elle"] as const).map((id) => (
           <button key={id} onClick={() => setStatsWho(id)} className={clsx("chip min-h-8 px-3", statsWho === id && "glass-pill font-semibold text-ink")}>
             {nom(id)}
@@ -114,6 +123,7 @@ export function CaptureImport({ heroes }: { heroes: Hero[] }) {
 
       {endGame && <EndGameSheet text={endGame.text} heroes={heroes} onClose={() => setEndGame(null)} />}
       {heroStats && <HeroStatsSheet text={heroStats.text} who={heroStats.who} heroes={heroes} onClose={() => setHeroStats(null)} />}
+      {profileStats && <ProfileStatsSheet text={profileStats.text} who={profileStats.who} onClose={() => setProfileStats(null)} />}
     </section>
   );
 }
@@ -264,14 +274,20 @@ function EndGameSheet({ text, heroes, onClose }: { text: string; heroes: Hero[];
 function HeroStatsSheet({ text, who, heroes, onClose }: { text: string; who: Who; heroes: Hero[]; onClose: () => void }) {
   const me = usePersonal();
   const idx = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes]);
-  const [rows, setRows] = useState<{ hero: string; matches: string; winRate: string }[]>(() =>
-    parseHeroStats(text, heroes).map((g: HeroStatGuess) => ({ hero: g.hero, matches: g.matches?.toString() ?? "", winRate: g.winRate?.toString() ?? "" })),
-  );
+  // Cartes « Héros favoris » d'abord ; sinon lecture en liste (ancien format).
+  const [rows, setRows] = useState<{ hero: string; matches: string; winRate: string; power: string }[]>(() => {
+    const fav = parseFavoriteHeroes(text, heroes);
+    const list = fav.length ? fav : parseHeroStats(text, heroes).map((g) => ({ ...g, power: null }));
+    return list.map((g) => ({ hero: g.hero, matches: g.matches?.toString() ?? "", winRate: g.winRate?.toString() ?? "", power: g.power?.toString() ?? "" }));
+  });
+  const guessed = guessScope(text);
+  const [scope, setScope] = useState<Scope>(guessed ?? "saison");
   const nom = me.players.find((p) => p.id === who)?.nom ?? who;
   const save = () => {
     personal.saveHeroStats(
       who,
-      rows.map((r) => ({ hero: r.hero, matches: num(r.matches), winRate: num(r.winRate) })),
+      rows.map((r) => ({ hero: r.hero, matches: num(r.matches), winRate: num(r.winRate), power: num(r.power) })),
+      scope,
     );
     onClose();
   };
@@ -286,14 +302,19 @@ function HeroStatsSheet({ text, who, heroes, onClose }: { text: string; who: Who
       }
     >
       <Notice>
-        Héros reconnus sur la capture. <b>Vérifie les chiffres</b> : ils servent au Draft (bonus de maîtrise) pour {nom}.
+        Héros reconnus sur la capture. <b>Vérifie les chiffres</b> : ils servent au Draft (bonus de maîtrise) et à la fiche de chaque champion pour {nom}. Astuce : fais défiler la liste
+        des favoris dans le jeu et importe plusieurs captures.
       </Notice>
+      <ScopePicker value={scope} onChange={setScope} guessed={guessed} />
       {rows.map((r, i) => {
         const h = idx.get(r.hero);
         return (
           <div key={r.hero} className="card flex items-center gap-2 p-2.5">
             {h && <HeroAvatar hero={h} size={40} />}
-            <span className="min-w-0 flex-1 truncate font-semibold">{h?.name ?? r.hero}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-semibold">{h?.name ?? r.hero}</span>
+              {r.power && <span className="block text-[11px] text-muted">Puissance {r.power}</span>}
+            </span>
             <label className="w-20">
               <span className="label">Parties</span>
               <input className="input px-2 text-center" inputMode="numeric" value={r.matches} onChange={(e) => setRows((rs) => rs.map((x, k) => (k === i ? { ...x, matches: e.target.value } : x)))} />
@@ -316,6 +337,65 @@ function HeroStatsSheet({ text, who, heroes, onClose }: { text: string; who: Who
       <p className="text-[11px] text-muted">
         Lecture automatique expérimentale <AVerifier title="La reconnaissance de texte peut se tromper : vérifie avant d'enregistrer" />
       </p>
+    </Sheet>
+  );
+}
+
+/** Choix « Saison actuelle » / « Toutes les saisons » (pré-rempli d'après la capture). */
+function ScopePicker({ value, onChange, guessed }: { value: Scope; onChange: (s: Scope) => void; guessed: Scope | null }) {
+  return (
+    <div className="card space-y-1.5 p-2.5">
+      <div className="flex rounded-full bg-white/5 p-0.5 text-sm">
+        {(["saison", "total"] as const).map((s) => (
+          <button key={s} onClick={() => onChange(s)} className={clsx("min-h-10 flex-1 rounded-full transition-colors duration-150", value === s ? "glass-pill font-semibold" : "text-muted")}>
+            {s === "saison" ? "Saison actuelle" : "Toutes les saisons"}
+          </button>
+        ))}
+      </div>
+      <p className="text-[11px] text-muted">{guessed ? "Onglet deviné d'après la capture : vérifie qu'il correspond." : "Onglet non reconnu : choisis celui de ta capture."}</p>
+    </div>
+  );
+}
+
+/** Écran « Statistiques » du jeu : chiffres éditables, enregistrés comme un relevé daté. */
+function ProfileStatsSheet({ text, who, onClose }: { text: string; who: Who; onClose: () => void }) {
+  const me = usePersonal();
+  const guess = useMemo(() => parseProfileStats(text), [text]);
+  const guessed = guessScope(text);
+  const [scope, setScope] = useState<Scope>(guessed ?? "saison");
+  const [vals, setVals] = useState<Record<string, string>>(() => Object.fromEntries(Object.entries(guess).map(([k, v]) => [k, v == null ? "" : String(v)])));
+  const nom = me.players.find((p) => p.id === who)?.nom ?? who;
+  const found = Object.values(guess).filter((v) => v != null).length;
+  const save = () => {
+    personal.saveProfileStats(who, scope, Object.fromEntries(Object.entries(vals).map(([k, v]) => [k, num(v)])));
+    onClose();
+  };
+  return (
+    <Sheet
+      title={`Statistiques · ${nom}`}
+      onClose={onClose}
+      footer={
+        <button className="btn-gold min-h-14 w-full text-base" disabled={!num(vals.parties ?? "")} onClick={save}>
+          Enregistrer le relevé
+        </button>
+      }
+    >
+      <Notice>
+        {found}/16 valeurs lues sur la capture. <b>Vérifie-les</b> : chaque relevé est daté, l&apos;appli suit ta progression d&apos;un relevé à l&apos;autre.
+      </Notice>
+      <ScopePicker value={scope} onChange={setScope} guessed={guessed} />
+      <div className="card grid grid-cols-2 gap-x-3 gap-y-2 p-3">
+        {(Object.keys(PROFILE_STATS_FR) as (keyof ProfileStatsGuess)[]).map((k) => (
+          <label key={k} className="min-w-0">
+            <span className="label truncate">{PROFILE_STATS_FR[k]}</span>
+            <input className="input px-2 text-center" inputMode="decimal" value={vals[k] ?? ""} onChange={(e) => setVals((v) => ({ ...v, [k]: e.target.value }))} />
+          </label>
+        ))}
+      </div>
+      <details className="card">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center px-3 text-xs text-muted [&::-webkit-details-marker]:hidden">Texte lu sur la capture ›</summary>
+        <pre className="max-h-60 overflow-auto whitespace-pre-wrap px-3 pb-3 text-[11px] text-ink-2">{text || "(rien)"}</pre>
+      </details>
     </Sheet>
   );
 }

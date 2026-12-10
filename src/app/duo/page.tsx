@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Duo" };
 export default function DuoPage() {
   return (
     <>
-      <PageHeader kicker="À deux" title="Duo" subtitle="Vos meilleures paires et vos pools de héros par lane (bonus « pool » et mode duo du draft)." />
+      <PageHeader kicker="À deux" title="Duo" subtitle="Duo : vos combos, paires et pools. Solo : tes champions, une fiche détaillée par héros et des conseils pour tryhard." />
       <DuoView />
     </>
   );

@@ -51,10 +51,11 @@ export function personalByHero(matches: { hero: string; result: "win" | "loss" }
  */
 export function masteryOf(
   matches: { hero: string; result: "win" | "loss"; player?: string }[],
-  player: { id: string; heroStats?: Record<string, { matches: number | null; winRate: number | null }> } | undefined,
+  player: { id: string; heroStats?: Record<string, { matches: number | null; winRate: number | null }>; heroStatsSaison?: Record<string, { matches: number | null; winRate: number | null }> } | undefined,
 ): Record<string, { games: number; wins: number }> {
   const own = personalByHero(player ? matches.filter((m) => (m.player ?? "moi") === player.id) : matches);
-  for (const [hero, st] of Object.entries(player?.heroStats ?? {})) {
+  // Saison actuelle d'abord (forme du moment), puis toutes saisons si elles comptent plus de parties.
+  for (const [hero, st] of [...Object.entries(player?.heroStatsSaison ?? {}), ...Object.entries(player?.heroStats ?? {})]) {
     if (st.matches == null || st.winRate == null) continue;
     if (st.matches > (own[hero]?.games ?? 0)) own[hero] = { games: st.matches, wins: Math.round((st.matches * st.winRate) / 100) };
   }

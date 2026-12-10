@@ -8,6 +8,7 @@ import { personal, poolOf, usePersonal, type Player } from "@/lib/client/store";
 import { LANES, LANE_FR, type Hero, type Lane } from "@/lib/domain";
 import { DataGate } from "./Loading";
 import { DuoCombos } from "@/components/duo/DuoCombos";
+import { SoloView } from "@/components/solo/SoloView";
 import { duoPairs } from "@/lib/engine/rush";
 
 export function DuoView() {
@@ -23,9 +24,22 @@ function Inner() {
   const me = usePersonal();
   // Feuille d'ajout ouverte pour (joueur, lane), ou null
   const [sheet, setSheet] = useState<{ player: Player["id"]; lane: Lane } | null>(null);
+  const [mode, setMode] = useState<"duo" | "solo">("duo");
 
   return (
     <div className="space-y-4">
+      {/* Duo / Solo : les deux faces de l'onglet */}
+      <div className="flex rounded-full bg-white/5 p-0.5 text-[15px]">
+        {(["duo", "solo"] as const).map((m) => (
+          <button key={m} onClick={() => setMode(m)} className={clsx("min-h-11 flex-1 rounded-full transition-colors duration-150", mode === m ? "glass-pill font-semibold" : "text-muted")}>
+            {m === "duo" ? "Duo" : "Solo (tryhard)"}
+          </button>
+        ))}
+      </div>
+      {mode === "solo" ? (
+        <SoloView />
+      ) : (
+      <>
       <Notice>
         Indiquez les héros que chacun joue, par lane (plus bas). L'app en tire vos meilleurs combos, l'ordre de pick, les bans et des héros à apprendre ; le Draft leur donne aussi un bonus.
       </Notice>
@@ -80,6 +94,8 @@ function Inner() {
           lane={sheet.lane}
           onClose={() => setSheet(null)}
         />
+      )}
+      </>
       )}
     </div>
   );

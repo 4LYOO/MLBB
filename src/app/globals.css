@@ -234,3 +234,7 @@ details[open] > :not(summary) { animation: fade-in 0.15s cubic-bezier(0.22, 1, 0
 @media (prefers-reduced-motion: reduce) {
   *, .liquid-bg { animation: none !important; transition: none !important; }
 }
+
+/* Un élément de grille ne doit jamais élargir la page (texte long, tableau…) : il se contracte à sa colonne.
+   Sans cela, une seule carte trop large agrandit tout l'écran sur iPhone et décale les fenêtres. */
+.grid > * { min-width: 0; }
