@@ -24,6 +24,12 @@ export interface CoachingRole {
     rush: Point[];
     duo: Point[];
     meta: string;
+    /** Chronologie de la partie (périodes en minutes). */
+    timeline?: { periode: string; points: Point[] }[];
+    /** Conseils selon la situation de la partie. */
+    situations?: { avance: Point[]; egalite: Point[]; retard: Point[] };
+    /** Logique de draft du rôle (quand pick quoi). */
+    draft?: Point[];
     builds: {
       aVerifier?: boolean;
       emblemes: { nom: string; talents: string; pourquoi: string }[];

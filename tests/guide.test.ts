@@ -34,3 +34,18 @@ describe("plan de progression", () => {
     expect(titres).toMatch(/2 héros en EXP Lane/);
   });
 });
+
+import { rankTrained, spikeAdvice } from "@/lib/engine/seance";
+describe("salle du temps", () => {
+  const all = editorialHeroes();
+  const h = (s: string) => all.find((x) => x.slug === s)!;
+  it("classe les héros entraînés face à la compo adverse, avec raisons", () => {
+    const r = rankTrained([h("arlott"), h("yu-zhong"), h("paquito")], { enemies: [h("fanny"), h("ling"), h("estes")], allies: [h("tigreal")], combos: comboMap() });
+    expect(r).toHaveLength(3);
+    for (let i = 1; i < r.length; i++) expect(r[i - 1].score).toBeGreaterThanOrEqual(r[i].score);
+    expect(r.some((x) => x.pour.length + x.contre.length > 0)).toBe(true);
+  });
+  it("donne un conseil de pic de puissance", () => {
+    expect(spikeAdvice(h("yu-zhong"), "late") ?? spikeAdvice(h("yu-zhong"), "early")).toBeTruthy();
+  });
+});

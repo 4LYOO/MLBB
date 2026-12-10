@@ -5,7 +5,7 @@
  */
 import Link from "next/link";
 import { useMemo } from "react";
-import { CheckCircle2, Circle } from "lucide-react";
+import { CheckCircle2, Circle, PlayCircle } from "lucide-react";
 import clsx from "clsx";
 import { AVerifier, HeroAvatar, TierBadge } from "@/components/ui";
 import { useData } from "@/lib/client/data";
@@ -120,6 +120,69 @@ export function CoachingRoleView({ role }: { role: CoachingRole }) {
       <Section titre="Vision et lecture de la carte">
         <Points items={s.vision} />
       </Section>
+
+      {/* Chronologie minute par minute */}
+      {s.timeline && (
+        <Section titre="Minute par minute">
+          <ol className="space-y-3">
+            {s.timeline.map((t) => (
+              <li key={t.periode}>
+                <p className="mb-1 inline-block rounded-full px-2.5 py-0.5 text-xs font-bold text-black" style={{ background: role.couleur }}>
+                  {t.periode}
+                </p>
+                <Points items={t.points} />
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
+
+      {/* Selon la situation */}
+      {s.situations && (
+        <Section titre="En avance, à égalité, en retard">
+          {(
+            [
+              ["avance", "En avance", "text-good"],
+              ["egalite", "À égalité", "text-ink"],
+              ["retard", "En retard", "text-bad"],
+            ] as const
+          ).map(([k, label, color]) => (
+            <div key={k} className="mb-3 last:mb-0">
+              <p className={clsx("label", color)}>{label}</p>
+              <Points items={s.situations![k]} />
+            </div>
+          ))}
+        </Section>
+      )}
+
+      {/* Vidéos */}
+      <Section titre="Apprendre en vidéo">
+        <ul className="space-y-1.5">
+          {[
+            [`Guide ${role.nom} haut niveau (français)`, `mlbb ${role.nom} guide mythical immortal français`],
+            [`${role.nom} : parties de pros commentées (MPL)`, `MPL ${role.nom} POV gameplay`],
+            [`${role.nom} : gestion des vagues et rotations`, `mlbb ${role.nom} wave management rotation guide`],
+            [`${role.nom} : erreurs fréquentes à haut niveau`, `mlbb ${role.nom} common mistakes high rank`],
+          ].map(([label, q]) => (
+            <li key={q}>
+              <a href={`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`} target="_blank" rel="noreferrer" className="flex min-h-10 items-center gap-2 text-[15px] text-primary">
+                <PlayCircle size={18} className="shrink-0" /> {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-1 text-[11px] text-muted">Recherches YouTube : choisis les vidéos récentes (patch actuel).</p>
+      </Section>
+
+      {/* Draft du rôle */}
+      {s.draft && (
+        <Section titre="Draft : quand pick quoi">
+          <Points items={s.draft} />
+          <p className="mt-2 text-xs text-muted">
+            Pour une séance d&apos;entraînement guidée sur ce rôle : <Link className="text-primary" href="/entrainement">Salle du temps</Link>.
+          </p>
+        </Section>
+      )}
 
       {/* 6. Erreurs fréquentes */}
       <Section titre="Erreurs fréquentes en Mythique">
