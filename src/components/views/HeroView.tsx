@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
+import clsx from "clsx";
 import { AVerifier, Bar, Card, HeroAvatar, Notice, PageHeader, Provenance, RoleBadge, TierBadge, Unavailable, fmtDate, fmtPct } from "@/components/ui";
 import { FavoriteButton, TrackRecent } from "@/components/hero/FavoriteButton";
 import { ItemRow } from "@/components/hero/ItemRow";
 import { LineSeriesChart } from "@/components/charts/Charts";
 import { heroStatMatrix, matchupsOf, statHistory } from "@/lib/data/model";
-import { DEFAULT_RANK, statsContext } from "@/lib/data/views";
+import { DEFAULT_RANK, communityBuild, statsContext } from "@/lib/data/views";
 import { useData } from "@/lib/client/data";
 import { DataGate } from "./Loading";
 import { profileTraits, explainHero } from "@/lib/engine/meta";
@@ -71,6 +72,7 @@ function Inner({ slug }: { slug: string }) {
   const history = statHistory(model, slug, DEFAULT_RANK, "7d");
   const items = new Map(model.items.map((i) => [i.slug, i]));
   const builds = model.builds.filter((b) => b.hero === slug);
+  const cbuild = communityBuild(model, hero);
   const traits = profileTraits(hero);
   const all = model.heroes;
   const pool = all.filter((h) => h.profile && !h.incomplete && h.slug !== slug);
@@ -289,6 +291,12 @@ function Inner({ slug }: { slug: string }) {
                       <ItemRow key={i} item={items.get(it)} order={i + 1} />
                     ))}
                   </ol>
+                  {b.notes && <p className="mt-1 text-xs text-muted">{b.notes}</p>}
+                  {b.sourceId === "mlbbio" && cbuild && (
+                    <p className={clsx("mt-1 text-xs", cbuild.check.ok ? "text-good" : "text-warn")}>
+                      {cbuild.check.ok ? "✓ Vérifié : cohérent avec les dégâts du héros (utilisé dans la fiche d'avant-partie)." : `⚠ ${cbuild.check.verdict} Le build de l'appli est utilisé à la place.`}
+                    </p>
+                  )}
                   <Provenance source={sources[b.sourceId]} capturedAt={b.capturedAt} />
                 </div>
               ))}

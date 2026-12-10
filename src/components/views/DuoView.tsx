@@ -7,6 +7,7 @@ import { useData } from "@/lib/client/data";
 import { personal, poolOf, usePersonal, type Player } from "@/lib/client/store";
 import { LANES, LANE_FR, type Hero, type Lane } from "@/lib/domain";
 import { DataGate } from "./Loading";
+import { DuoCombos } from "@/components/duo/DuoCombos";
 import { duoPairs } from "@/lib/engine/rush";
 
 export function DuoView() {
@@ -26,8 +27,9 @@ function Inner() {
   return (
     <div className="space-y-4">
       <Notice>
-        Indique les héros que chacun maîtrise, par lane. Le draft leur donne un bonus et, en mode duo, propose le meilleur pick pour ta conjointe selon ton pick. Tout est enregistré sur ce téléphone.
+        Indiquez les héros que chacun joue, par lane (plus bas). L'app en tire vos meilleurs combos, l'ordre de pick, les bans et des héros à apprendre ; le Draft leur donne aussi un bonus.
       </Notice>
+      <DuoCombos />
       <BestPairs heroes={model.heroes} />
       {me.players.map((p) => (
         <Card key={p.id}>

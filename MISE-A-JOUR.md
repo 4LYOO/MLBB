@@ -70,6 +70,12 @@ Chaque fichier commence par un en-tête `meta` :
   → sections `sorts`, `emblemes`, `talents`.
 - Si une image ne s'affiche pas (adresse changée, hors ligne), l'appli montre les initiales à la place : rien ne casse.
 
+## Vérifier les builds et emblèmes (sur ordinateur)
+
+Après une synchro (`npm run data:publish`), lance `npm run data:verify-builds` : le rapport
+`docs/VERIFICATION-BUILDS.md` compare, héros par héros, le build de l'appli avec le build de la communauté
+mlbb.io (et signale les builds incohérents), et l'emblème de l'appli avec l'emblème le plus utilisé.
+
 ## Vérifier que tout va bien
 
 - Onglet *Actions* du dépôt : le dernier passage doit être vert. S'il est rouge, c'est souvent une virgule ou un guillemet

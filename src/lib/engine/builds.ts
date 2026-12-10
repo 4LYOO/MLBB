@@ -236,3 +236,32 @@ export function editorialVariants(hero: Hero, lane: Lane | null = (hero.lanes[0]
     { type: "situational", title: "Situationnel : soins + tanks adverses", items: sit.adapted, notes: why(sit) },
   ];
 }
+
+// ------------------------------------------------------------------ Vérification d'un build
+export interface BuildCheck {
+  /** Vrai si le build correspond au type de dégâts du héros. */
+  ok: boolean;
+  /** Objets qui ne correspondent pas (ex. objet physique sur un mage). */
+  offending: string[];
+  verdict: string;
+}
+
+/**
+ * Cohérence d'un build avec le héros : un héros magique ne devrait pas avoir plusieurs objets
+ * purement physiques (et inversement). Les objets hybrides et défensifs sont toujours acceptés.
+ * `stats` : statistiques des objets (« Attaque physique », « Pouvoir magique ») issues de la synchro.
+ */
+export function checkBuild(hero: Pick<Hero, "damage" | "name">, items: { slug: string; name: string; stats: Record<string, number> | null }[]): BuildCheck {
+  // Objet « physique » : attaque physique ou vitesse d'attaque, sans pouvoir magique.
+  const phys = (s: Record<string, number> | null) => !!s && ((s["Attaque physique"] ?? 0) > 0 || (s["Vitesse d'attaque"] ?? 0) > 0) && !(s["Pouvoir magique"] ?? 0);
+  const mag = (s: Record<string, number> | null) => !!s && (s["Pouvoir magique"] ?? 0) > 0 && !(s["Attaque physique"] ?? 0);
+  const offending =
+    hero.damage === "M" ? items.filter((i) => phys(i.stats)).map((i) => i.name) : hero.damage === "P" ? items.filter((i) => mag(i.stats)).map((i) => i.name) : [];
+  const ok = offending.length === 0;
+  const kind = hero.damage === "M" ? "physique" : "magique";
+  return {
+    ok,
+    offending,
+    verdict: ok ? "Cohérent avec les dégâts du héros." : `${offending.length} objet(s) ${kind}(s) sur un héros à dégâts ${hero.damage === "M" ? "magiques" : "physiques"} : ${offending.join(", ")}.`,
+  };
+}

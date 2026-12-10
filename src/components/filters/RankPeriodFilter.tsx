@@ -1,4 +1,5 @@
 "use client";
+import { parseRank } from "@/lib/data/views";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Bookmark, X } from "lucide-react";
 import { PERIODS, PERIOD_FR, RANKS, RANK_FR } from "@/lib/domain";
@@ -9,7 +10,8 @@ export function RankPeriodFilter({ available, page }: { available: { rank: strin
   const router = useRouter();
   const path = usePathname();
   const sp = useSearchParams();
-  const rank = sp.get("rank") ?? "all";
+  // Sans choix dans l'adresse : le rang par défaut de l'appli (Mythical Glory+), comme les données affichées.
+  const rank = parseRank(sp.get("rank"));
   const period = sp.get("period") ?? "7d";
   const saved = usePersonal().filters.filter((f) => f.page === page);
   const has = (r: string, p: string) => available.some((a) => a.rank === r && a.period === p);
