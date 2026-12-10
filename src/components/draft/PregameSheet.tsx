@@ -11,6 +11,7 @@ import { ItemIcon } from "@/components/hero/ItemRow";
 import { useMemo, useState } from "react";
 import { AlarmClock, GraduationCap, PencilLine, Trophy, X, XCircle } from "lucide-react";
 import { AVerifier, HeroAvatar } from "@/components/ui";
+import { bestEmblem, communityBuild } from "@/lib/data/views";
 import { useData } from "@/lib/client/data";
 import { personal, usePersonal, type Player } from "@/lib/client/store";
 import { AnnotateSheet } from "@/components/rush/RecentGames";
@@ -64,7 +65,11 @@ export function PregameSheet({ heroes, idx, allies, enemies, owners, players, ma
     .map(({ owner, slug }) => {
       const hero = idx.get(slug)!;
       const lane = laneOf(slug) ?? (hero.lanes[0] as Lane) ?? null;
-      const build = adaptBuild(hero, enemyHeroes, lane);
+      // Base du build : build de la communauté mlbb.io s'il est cohérent avec le héros, sinon modèle de l'appli.
+      const cb = communityBuild(model, hero);
+      const fromCommunity = !!cb?.check.ok;
+      const build = adaptBuild(hero, enemyHeroes, lane, {}, fromCommunity ? cb!.build.items : undefined);
+      const emb = hero.profile ? bestEmblem(model, hero) : null;
       const details = model.details.get(slug);
       const consensus = details?.extras?.emblemConsensus;
       const spellCons = details?.extras?.battleSpellConsensus;
@@ -78,7 +83,7 @@ export function PregameSheet({ heroes, idx, allies, enemies, owners, players, ma
         lane ? LANE_TIP[lane] : "Reste groupé avec ton équipe.",
         threat && threat.m.value < 0 ? `Méfie-toi de ${threat.e.name} : ${(threat.m.reasons.find((r) => r.value < 0)?.text ?? "matchup défavorable").replace(/\.$/, "")}.` : analysis.tips[0] ?? "Adapte ton build à la compo adverse.",
       ];
-      return { owner, player: players.find((p) => p.id === owner)!, hero, lane, build, consensus, spellCons, editorialEmblem, threat, plan };
+      return { owner, player: players.find((p) => p.id === owner)!, hero, lane, build, consensus, spellCons, editorialEmblem, threat, plan, fromCommunity, emb };
     });
 
   const record = (result: "win" | "loss") => {
@@ -127,7 +132,10 @@ export function PregameSheet({ heroes, idx, allies, enemies, owners, players, ma
               </div>
             </div>
 
-            <p className="label">Build {c.build.changes.length > 0 && "(adapté à leur compo)"} <AVerifier title="Build éditorial adapté par règles : vérifie les items du patch" /></p>
+            <p className="label">
+              Build {c.fromCommunity ? "communauté mlbb.io" : "de l'appli"} {c.build.changes.length > 0 && "· adapté à leur compo"}{" "}
+              {!c.fromCommunity && <AVerifier title="Modèle de l'appli selon l'archétype, adapté par règles" />}
+            </p>
             <ol className="mb-3 grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
               {c.build.adapted.map((it, i) => (
                 <li key={i} className={clsx("flex min-w-0 items-center gap-1.5", c.build.changes.some((ch) => ch.add === it && ch.replace) && "text-gold")}>
@@ -143,17 +151,13 @@ export function PregameSheet({ heroes, idx, allies, enemies, owners, players, ma
             <div className="mb-3 grid grid-cols-2 gap-3 text-sm">
               <div>
                 <p className="label">Emblème</p>
-                {c.consensus?.main ? (
-                  <div className="space-y-1">
-                    <EmblemChip name={c.consensus.main.name} />
-                    <span className="block text-xs text-ink-2">{c.consensus.talents?.map((t) => talentFr(t.name)).join(" · ")}</span>
-                  </div>
-                ) : c.editorialEmblem ? (
+                {c.emb ? (
                   <div className="space-y-1">
                     <span className="flex items-center gap-1">
-                      <EmblemChip name={c.editorialEmblem.emblem} /> <AVerifier />
+                      <EmblemChip name={c.emb.emblem} /> {c.emb.source === "editorial" && <AVerifier />}
                     </span>
-                    <span className="block text-xs text-ink-2">{c.editorialEmblem.talents.map(talentFr).join(" · ")}</span>
+                    <span className="block text-xs text-ink-2">{c.emb.talents.map(talentFr).join(" · ")}</span>
+                    <span className="block text-[10px] text-muted">{c.emb.source === "mlbbio" ? c.emb.detail : "Modèle de l'appli"}</span>
                   </div>
                 ) : (
                   <p className="text-muted">—</p>

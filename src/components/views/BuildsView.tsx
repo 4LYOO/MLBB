@@ -5,6 +5,7 @@ import { AVerifier, Card, HeroAvatar, Notice, PageHeader, Provenance, RoleBadge 
 import { LinkTabs } from "@/components/filters/LinkTabs";
 import { ItemRow } from "@/components/hero/ItemRow";
 import { BuildLab } from "@/components/builds/BuildLab";
+import { bestEmblem } from "@/lib/data/views";
 import { catalogOf } from "@/lib/data/model";
 import { useData } from "@/lib/client/data";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -110,14 +111,23 @@ function Inner() {
             </dl>
             {hero.profile && (
               <div className="mt-4 border-t border-line pt-3 text-sm">
-                <p className="label">Emblème conseillé (éditorial) <AVerifier /></p>
-                <p>
-                  <EmblemChip name={EMBLEM_BY_ARCHETYPE[archetypeOf(hero)].emblem} />
-                  <span className="mt-1 block">
-                    <TalentList names={EMBLEM_BY_ARCHETYPE[archetypeOf(hero)].talents} />
-                  </span>
-                </p>
-                <p className="mt-1 text-xs text-muted">{EMBLEM_BY_ARCHETYPE[archetypeOf(hero)].why}</p>
+                {(() => {
+                  const e = bestEmblem(model, hero);
+                  return (
+                    <>
+                      <p className="label">
+                        Emblème conseillé ({e.source === "mlbbio" ? "communauté mlbb.io" : "modèle de l'appli"}) {e.source === "editorial" && <AVerifier />}
+                      </p>
+                      <p>
+                        <EmblemChip name={e.emblem} />
+                        <span className="mt-1 block">
+                          <TalentList names={e.talents} />
+                        </span>
+                      </p>
+                      <p className="mt-1 text-xs text-muted">{e.detail}</p>
+                    </>
+                  );
+                })()}
               </div>
             )}
           </Card>

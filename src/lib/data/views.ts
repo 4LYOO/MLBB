@@ -1,4 +1,5 @@
 import config from "@data/config.json";
+import { EMBLEM_BY_ARCHETYPE, archetypeOf, checkBuild } from "@/lib/engine/builds";
 import { isStale, latestSnapshot, trendReference, type Model, type StatSnapshot } from "./model";
 import { computeTiers, type TierEntry } from "@/lib/engine/tier";
 import { PERIODS, RANKS, type Hero, type HeroStat, type Period, type Rank, type Source, type Tier } from "@/lib/domain";
@@ -58,4 +59,30 @@ export function masteryOf(
     if (st.matches > (own[hero]?.games ?? 0)) own[hero] = { games: st.matches, wins: Math.round((st.matches * st.winRate) / 100) };
   }
   return own;
+}
+
+/** Build de la communauté mlbb.io pour un héros, avec sa vérification (cohérence avec les dégâts). */
+export function communityBuild(m: Model, hero: Hero) {
+  const build = m.builds.find((b) => b.hero === hero.slug && b.sourceId === "mlbbio");
+  if (!build) return null;
+  const check = checkBuild(
+    hero,
+    build.items.map((s) => {
+      const it = m.items.find((i) => i.slug === s);
+      return { slug: s, name: it?.name ?? s, stats: it?.stats ?? null };
+    }),
+  );
+  return { build, check };
+}
+
+/**
+ * Emblème conseillé : celui de la communauté mlbb.io si l'échantillon est solide
+ * (≥ 5 builds et ≥ 40 % d'entre eux), sinon le modèle de l'appli selon l'archétype.
+ */
+export function bestEmblem(m: Model, hero: Hero): { emblem: string; talents: string[]; source: "mlbbio" | "editorial"; detail: string } {
+  const ec = m.details.get(hero.slug)?.extras?.emblemConsensus;
+  if (ec?.main?.name && (ec.sampleSize ?? 0) >= 5 && (ec.main.share ?? 0) >= 0.4)
+    return { emblem: ec.main.name.toLowerCase(), talents: (ec.talents ?? []).map((t) => t.name), source: "mlbbio", detail: `${ec.main.count}/${ec.sampleSize} builds de la communauté mlbb.io` };
+  const e = EMBLEM_BY_ARCHETYPE[archetypeOf(hero)];
+  return { emblem: e.emblem, talents: [...e.talents], source: "editorial", detail: e.why };
 }

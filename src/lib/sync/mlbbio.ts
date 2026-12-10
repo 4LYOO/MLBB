@@ -112,7 +112,7 @@ export function extractHeroPage(html: string): any | null {
 }
 
 // ------------------------------------------------------------------ conversion vers mlbb-companion/v1
-type Pkg = Required<Pick<DataPackage, "heroes" | "heroStats" | "matchups" | "items" | "catalog">>;
+type Pkg = Required<Pick<DataPackage, "heroes" | "heroStats" | "matchups" | "items" | "catalog" | "builds">>;
 
 const SKILL_KEY: Record<string, string> = { passive: "passive", skill_1: "skill_1", skill_2: "skill_2", skill_3: "skill_3", ultimate: "ultimate" };
 const clean = (s: unknown) =>
@@ -178,6 +178,26 @@ export function mapHeroPage(page: any, out: Pkg, nameToSlug: (n: string) => stri
       statisticsUpdatedAt: h.statisticsUpdatedAt ?? null,
     },
   });
+  // Build de la communauté mis en avant par mlbb.io (un seul build, avec ses votes) + emblème le plus utilisé.
+  const fb = page.featuredBuild;
+  const fbItems = Array.isArray(fb?.items) ? fb.items.map((it: any) => (it?.name ? ourSlug(String(it.name)) : null)).filter(Boolean).slice(0, 6) : [];
+  if (fbItems.length >= 3) {
+    const em = page.emblemConsensus;
+    const sp = page.battleSpellConsensus?.primary?.name ?? (fb.battleSpell || null);
+    out.builds.push({
+      hero: slug,
+      title: "Build mis en avant (communauté mlbb.io)",
+      type: "meta",
+      items: fbItems,
+      emblem: em?.main?.name ? ourSlug(String(em.main.name)) : null,
+      talents: Array.isArray(em?.talents) ? em.talents.map((t: any) => String(t.name)) : undefined,
+      spell: sp ? ourSlug(String(sp)) : null,
+      notes: [fb.description ? `« ${String(fb.description).slice(0, 120)} »` : null, `${Number(fb.likes) || 0} vote(s) positif(s), ${Number(fb.dislikes) || 0} négatif(s)`, fb.createdAt ? `publié le ${String(fb.createdAt).slice(0, 10)}` : null]
+        .filter(Boolean)
+        .join(" · "),
+      sampleSize: em?.sampleSize ? Math.max(1, Number(em.sampleSize)) : null,
+    });
+  }
   for (const s of h.statistics ?? []) {
     const rank = RANK_MAP[s.rank_name];
     const period = PERIOD_MAP[s.timeframe_id];
@@ -253,7 +273,7 @@ export interface SyncProgress {
 /** Télécharge et convertit l'ensemble des données en un paquet mlbb-companion/v1. */
 export async function fetchMlbbioPackage(knownNames: Map<string, string>, onProgress: SyncProgress = () => {}, opts: { limit?: number } = {}): Promise<{ pkg: DataPackage; errors: string[] }> {
   const errors: string[] = [];
-  const out: Pkg = { heroes: [], heroStats: [], matchups: [], items: [], catalog: [] };
+  const out: Pkg = { heroes: [], heroStats: [], matchups: [], items: [], catalog: [], builds: [] };
   // Héros connus : on garde nos slugs (ex. « x-borg ») ; nouveaux héros : slug dérivé du nom.
   const nameToSlug = (n: string) => knownNames.get(ourSlug(n)) ?? ourSlug(n);
 
@@ -306,6 +326,7 @@ export async function fetchMlbbioPackage(knownNames: Map<string, string>, onProg
     heroStats: out.heroStats,
     matchups: out.matchups,
     items: out.items,
+    builds: out.builds,
     catalog: [...cat.values()],
   };
   return { pkg, errors };

@@ -87,3 +87,21 @@ describe("traductions", () => {
     expect(attributeFr("Spell Vamp +10.00%")).toBe("Vol de vie des sorts +10 %");
   });
 });
+
+import { checkBuild } from "@/lib/engine/builds";
+describe("vérification d'un build", () => {
+  const phys = { "Attaque physique": 60 };
+  const mag = { "Pouvoir magique": 75 };
+  it("signale les objets physiques sur un héros magique", () => {
+    const r = checkBuild({ name: "Aamon", damage: "M" }, [
+      { slug: "a", name: "Windtalker", stats: { "Vitesse d'attaque": 20 } },
+      { slug: "b", name: "Berserker's Fury", stats: phys },
+      { slug: "c", name: "Concentrated Energy", stats: mag },
+    ]);
+    expect(r.ok).toBe(false);
+    expect(r.offending).toEqual(["Windtalker", "Berserker's Fury"]);
+  });
+  it("accepte un build cohérent", () => {
+    expect(checkBuild({ name: "Layla", damage: "P" }, [{ slug: "b", name: "Berserker's Fury", stats: phys }]).ok).toBe(true);
+  });
+});
