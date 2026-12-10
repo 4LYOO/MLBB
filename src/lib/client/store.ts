@@ -92,6 +92,17 @@ export interface Player {
   notesHeros?: Record<string, string>;
 }
 
+/** Séance de tryhard (Salle du temps). */
+export interface Seance {
+  player: "moi" | "elle";
+  lanes: Lane[];
+  heroes: string[];
+  /** Début de la séance (null = en préparation). */
+  startedAt: string | null;
+  /** Objectifs cochés (index de la checklist du rôle, par lane). */
+  coches?: Record<string, number[]>;
+}
+
 export interface HeroGameStat {
   matches: number | null;
   winRate: number | null;
@@ -119,7 +130,7 @@ export interface PersonalData {
   /** Les deux joueurs du duo (pools de héros). */
   players: Player[];
   /** Préférences : mode duo, anti-tilt, dernière bannière anti-tilt masquée. */
-  prefs: { duo: boolean; antiTilt: boolean; antiTiltMasqueA?: string | null; etoiles?: { valeur: number; at: string } | null; objectifEtoiles?: number | null; rolesDraft?: Partial<Record<"moi" | "elle", Lane | null>>; skins?: Record<string, string | null> };
+  prefs: { duo: boolean; antiTilt: boolean; antiTiltMasqueA?: string | null; etoiles?: { valeur: number; at: string } | null; objectifEtoiles?: number | null; rolesDraft?: Partial<Record<"moi" | "elle", Lane | null>>; skins?: Record<string, string | null>; seance?: Seance | null };
   /** Dernière draft (pour l'aide-mémoire en partie). */
   derniereDraft?: { allies: string[]; enemies: string[]; at: string } | null;
   /** Checklists du coaching, par rôle : cases cochées + réussites cumulées. */
@@ -335,6 +346,13 @@ export const personal = {
   /** Note personnelle sur un héros (fiche champion). */
   setHeroNote(id: Player["id"], hero: string, text: string) {
     update((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, notesHeros: { ...(p.notesHeros ?? {}), [hero]: text.slice(0, 2000) } } : p)) }));
+  },
+  /** Séance de tryhard : création / modification (null pour l'effacer). */
+  setSeance(patch: Partial<Seance> | null) {
+    update((s) => ({
+      ...s,
+      prefs: { ...s.prefs, seance: patch === null ? null : { player: "moi", lanes: [], heroes: [], startedAt: null, ...(s.prefs.seance ?? {}), ...patch } },
+    }));
   },
   /** Skin affiché pour un héros (adresse de l'image), ou null pour le portrait par défaut. */
   setSkin(hero: string, url: string | null) {

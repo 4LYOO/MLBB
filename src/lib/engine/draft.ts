@@ -158,8 +158,10 @@ export const UNIT_SCALE: Record<string, { counter: number; synergy: number }> = 
 export const normScore = (score: number, unit: string, kind: "counter" | "synergy") => clamp(score / (UNIT_SCALE[unit]?.[kind] ?? 10));
 const fmtData = (score: number, unit: string, kind: "counter" | "synergy", sourceId: string) =>
   unit === "pp"
-    ? `Données (${sourceId}) : ${score > 0 ? "+" : ""}${score.toFixed(1)} pp ${kind === "counter" ? "sur ce matchup" : "de synergie"}.`
-    : `Données (${sourceId}) : indice de ${kind === "counter" ? "counter" : "synergie"} ${Math.abs(score).toFixed(1)} ${score >= 0 ? "en sa faveur" : "en sa défaveur"}.`;
+    ? `Stats ${sourceId === "mlbbio" ? "mlbb.io" : sourceId} : ${score > 0 ? "+" : ""}${score.toFixed(1).replace(".", ",")} pts de victoire ${kind === "counter" ? "sur ce matchup" : "ensemble"}.`
+    : kind === "counter"
+      ? `Stats ${sourceId === "mlbbio" ? "mlbb.io" : sourceId} : ${score >= 0 ? "gagne" : "perd"} souvent ce matchup (indice ${Math.abs(score).toFixed(1).replace(".", ",")}).`
+      : `Stats ${sourceId === "mlbbio" ? "mlbb.io" : sourceId} : duo qui gagne souvent ensemble (indice ${Math.abs(score).toFixed(1).replace(".", ",")}).`;
 
 function dataMatchup(h: string, e: string, data: MatchupDatum[] | undefined): Reason | null {
   if (!data?.length) return null;
