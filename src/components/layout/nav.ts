@@ -11,9 +11,9 @@ export const TABS = [
 
 /** Les autres pages : menu « Plus » en haut à droite (2 taps maximum). */
 export const MORE = [
+  { href: "/meta", label: "Méta & Tier list", icon: Crown, short: "Méta" },
   { href: "/aide", label: "Aide-mémoire en partie", icon: AlarmClock, short: "Aide-mémoire" },
   { href: "/statistiques", label: "Statistiques globales", icon: BarChart3, short: "Stats globales" },
-  { href: "/meta", label: "Méta & Tier list", icon: Crown, short: "Méta" },
   { href: "/builds", label: "Équipements & builds", icon: Wrench, short: "Builds" },
   { href: "/comparateur", label: "Comparateur", icon: GitCompare, short: "Comparer" },
   { href: "/nouveautes", label: "Nouveautés du patch", icon: Sparkles, short: "Nouveautés" },
