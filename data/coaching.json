@@ -3,7 +3,7 @@
     "patch": "2.2.23",
     "dateMaj": "2026-12-10",
     "sources": ["Rédaction MLBB Companion (principes de jeu généraux)", "Liens de la base de connaissances (ONE Esports, MLBBHub guides, GuildOrder)"],
-    "note": "Coaching orienté haut niveau (Mythique Immortel). Les points marqués aVerifier dépendent du patch (timings d'objectifs, objets) : à revérifier à chaque mise à jour du jeu.",
+    "note": "Coaching orienté haut niveau (Mythique Immortel), rédaction éditoriale MLBB Companion. Les sources externes (Reddit, ONE Esports) n'étaient pas lisibles depuis l'environnement de développement le 10/12/2026. Les points marqués aVerifier (timings d'objectifs) dépendent du patch.",
     "niveau": "Mythique Immortel"
   },
   "roles": [
@@ -123,7 +123,65 @@
               "quand": "Quand tes dégâts ne passent plus sur la frontline adverse, en milieu de partie."
             }
           ]
-        }
+        },
+        "timeline": [
+          {
+            "periode": "0-2 min",
+            "points": [
+              "Niveau 1-2 : contrôle les sbires, gagne ton niveau 2 avant l'adversaire et force un échange court dessus.",
+              {"texte": "Pousse ta vague vers 1:40 pour être libre au moment de la première Tortue (~2:00).", "aVerifier": true}
+            ]
+          },
+          {
+            "periode": "2-5 min",
+            "points": [
+              "Tortue : vague poussée, tu couvres le jungler côté rivière ; si elle est perdue, prends une plaque ou la vague adverse.",
+              "Pic de niveau 4 : c'est ton premier vrai moment de kill (ultime). Joue-le avec le roam si possible."
+            ]
+          },
+          {
+            "periode": "5-8 min",
+            "points": [
+              "Première tour : si tu as l'avantage, détruis-la puis tourne mid avec la vague.",
+              "Prépare la Tortue suivante : priorité de vague 30 s avant, vision du roam dans la rivière."
+            ]
+          },
+          {
+            "periode": "8-12 min",
+            "points": [
+              {"texte": "Seigneur (~8:00) : tu tiens le flanc ou tu split la lane opposée pour diviser leur équipe.", "aVerifier": true},
+              "Ne split jamais pendant que leur Seigneur est disponible et que ton équipe est à 4."
+            ]
+          },
+          {
+            "periode": "12 min +",
+            "points": [
+              "Joue groupé autour des objectifs ; ta cible : leur backline si tu es plongeur, sinon protège ton carry.",
+              "Un pick adverse = Seigneur ou inhibiteur immédiatement."
+            ]
+          }
+        ],
+        "situations": {
+          "avance": [
+            "Prends les plaques et la tour plutôt que de chasser l'adversaire dans sa jungle.",
+            "Envahis la jungle adverse côté Tortue avec ton jungler : tu étouffes leur farm.",
+            "Achète tôt ton objet défensif clé : une avance se perd en un pick."
+          ],
+          "egalite": [
+            "Joue la priorité de vague : celui qui pousse en premier contrôle la Tortue.",
+            "Échanges courts aux pics de niveau, pas de combat long sans ton jungler."
+          ],
+          "retard": [
+            "Freeze ta vague près de ta tour, refuse l'XP, ne force pas le kill.",
+            "Demande un gank sur ta lane quand l'adversaire est trop avancé.",
+            "Objet défensif plus tôt : ton rôle devient de tenir la lane et d'être utile en teamfight."
+          ]
+        },
+        "draft": [
+          "Pick tôt si ton héros est flex (EXP/Jungle) ou peu contrable ; garde un héros fragile en lane pour le dernier pick.",
+          "Contre des combattants qui se soignent, prends une réduction de soins (objet ou héros).",
+          "Contre des héros à dashs, un bloqueur de mobilité gagne la lane et les teamfights."
+        ]
       }
     },
     {
@@ -227,7 +285,57 @@
               "quand": "Quand tes dégâts ne passent plus sur la frontline adverse, en milieu de partie."
             }
           ]
-        }
+        },
+        "timeline": [
+          {
+            "periode": "0-2 min",
+            "points": [
+              "Chemin planifié selon la draft : buff côté Tortue si tes lanes de ce côté ont la priorité.",
+              {"texte": "Sois côté Tortue avant ~2:00 avec Châtiment prêt.", "aVerifier": true}
+            ]
+          },
+          {
+            "periode": "2-5 min",
+            "points": ["Gank uniquement les lanes avec contrôle allié et vague poussée chez eux.", "Contre-jungle quand leur jungler est vu de l'autre côté."]
+          },
+          {
+            "periode": "5-8 min",
+            "points": [
+              "Chaque Tortue : vision 30 s avant, sinon échange contre une tour ou leur buff.",
+              "Garde un œil sur leur jungler : ses timings de buffs te disent où il sera."
+            ]
+          },
+          {
+            "periode": "8-12 min",
+            "points": [
+              {"texte": "Seigneur (~8:00) : lance-le si leur jungler est mort ou si 2 adversaires sont morts.", "aVerifier": true},
+              "Vision de la rivière avant de commencer, Châtiment pour la fin."
+            ]
+          },
+          {
+            "periode": "12 min +",
+            "points": ["Ta cible : tireur ou mage adverse, après leur engage.", "Si leur jungler meurt : Seigneur immédiatement."]
+          }
+        ],
+        "situations": {
+          "avance": [
+            "Envahis la jungle adverse avec ton mid ou ton roam : prends leurs buffs, pose la vision.",
+            "Enchaîne les objectifs : Tortue, tours extérieures, Seigneur."
+          ],
+          "egalite": [
+            "Farm efficace et suis le jungler adverse : l'objectif suivant se gagne par la vision.",
+            "Échange objectif contre objectif plutôt qu'un combat à 50/50."
+          ],
+          "retard": [
+            "Farm en sécurité, protège ta jungle et contre-attaque les objectifs quand ils sont regroupés ailleurs.",
+            "Cherche le pick sur un carry isolé ; ne vole le Seigneur que si tu as la vision."
+          ]
+        },
+        "draft": [
+          "Les junglers disputés (bannis souvent) se prennent au premier pick.",
+          "Contre beaucoup de contrôles, préfère un jungler qui les évite ou les supporte.",
+          "Adapte-toi à ta compo : sans dégâts magiques dans l'équipe, un jungler magique équilibre."
+        ]
       }
     },
     {
@@ -327,7 +435,45 @@
               "quand": "Quand tes dégâts ne passent plus sur la frontline adverse, en milieu de partie."
             }
           ]
-        }
+        },
+        "timeline": [
+          {
+            "periode": "0-2 min",
+            "points": [
+              "Clear la première vague le plus vite possible.",
+              {"texte": "Rejoins la rivière côté Tortue vers ~1:50 avec ton jungler.", "aVerifier": true}
+            ]
+          },
+          {
+            "periode": "2-5 min",
+            "points": ["Niveau 4 : rotations vers les lanes latérales avec ton ultime.", "Chaque rotation se paie en vague : repousse ta lane avant de partir."]
+          },
+          {
+            "periode": "5-8 min",
+            "points": ["Contrôle de la rivière avec le roam ; poke avant chaque objectif.", "Accompagne les invasions de ton jungler."]
+          },
+          {
+            "periode": "8-12 min",
+            "points": [
+              {"texte": "Seigneur (~8:00) : place-toi derrière ta frontline, ultime gardé pour le combat.", "aVerifier": true},
+              "Ne farme pas seul une lane latérale sans vision."
+            ]
+          },
+          {
+            "periode": "12 min +",
+            "points": ["Positionnement à portée maximale ; ultime sur 3 cibles groupées ou sur le carry.", "Survie d'abord : ton mid vivant vaut un teamfight."]
+          }
+        ],
+        "situations": {
+          "avance": ["Pousse et tourne en permanence : fais gagner les lanes latérales.", "Poke agressif avant les objectifs pour forcer leurs retraites."],
+          "egalite": ["Joue la priorité de vague et la vision de la rivière avec le roam.", "Garde tes contrôles pour défendre ton carry."],
+          "retard": ["Clear sous ta tour, ne meurs pas : tes dégâts de zone défendent les tours.", "Objet défensif (survie contre le burst) plus tôt."]
+        },
+        "draft": [
+          "Contre beaucoup d'assassins : mage avec contrôle ou survie.",
+          "Contre beaucoup de tanks : mage à dégâts continus ou pénétration.",
+          "Si ton équipe manque de contrôle de zone, c'est à toi de l'apporter."
+        ]
       }
     },
     {
@@ -421,7 +567,51 @@
               "quand": "Quand tes dégâts ne passent plus sur la frontline adverse, en milieu de partie."
             }
           ]
-        }
+        },
+        "timeline": [
+          {
+            "periode": "0-2 min",
+            "points": [
+              "Aide ton jungler sur son premier buff, puis va sur la lane qui peut gagner un 2v1.",
+              {"texte": "Vision de la rivière côté Tortue 20-30 s avant ~2:00.", "aVerifier": true}
+            ]
+          },
+          {
+            "periode": "2-5 min",
+            "points": [
+              "Roam aux pics de niveau 2 et 4 de tes alliés ; anticipe le premier gank adverse.",
+              "Garde ton Flicker pour l'engage décisif, pas pour fuir."
+            ]
+          },
+          {
+            "periode": "5-8 min",
+            "points": [
+              "Vision profonde dans leur jungle si vous avez l'avantage ; sinon vision défensive.",
+              "Pinge chaque ennemi manquant et chaque sort adverse utilisé."
+            ]
+          },
+          {
+            "periode": "8-12 min",
+            "points": [
+              {"texte": "Seigneur (~8:00) : vision avant, protège le jungler pendant le Châtiment.", "aVerifier": true},
+              "Engage seulement quand ton équipe suit en 1-2 secondes."
+            ]
+          },
+          {
+            "periode": "12 min +",
+            "points": ["Choisis : engager leur carry ou protéger le tien, selon ta compo.", "Garde ton ultime pour leur plongée sur ton carry."]
+          }
+        ],
+        "situations": {
+          "avance": ["Pose la vision profonde et étouffe leur jungler.", "Engage dès que leurs contrôles sont utilisés : chaque pick devient un objectif."],
+          "egalite": ["Vision et appels d'objectifs : le roam qui communique gagne les 50/50.", "Reste avec ton jungler pour sécuriser la Tortue."],
+          "retard": ["Vision défensive autour de tes objectifs ; protège ton carry plutôt qu'engager.", "Cherche le pick sur un ennemi isolé sans vision."]
+        },
+        "draft": [
+          "Tank d'engage si ton équipe a du burst de zone ; support de protection si ton carry est fragile.",
+          "Contre beaucoup de dashs : un roam anti-dash est souvent le meilleur pick.",
+          "Un roam peu contrable se prend tôt ; les supports très spécialisés plutôt en fin de draft."
+        ]
       }
     },
     {
@@ -511,7 +701,45 @@
               "quand": "Quand tes dégâts ne passent plus sur la frontline adverse, en milieu de partie."
             }
           ]
-        }
+        },
+        "timeline": [
+          {
+            "periode": "0-2 min",
+            "points": ["Last hit chaque sbire : l'or est ta condition de victoire.", "Niveau 2 avant l'adversaire = échange gagnant."]
+          },
+          {
+            "periode": "2-5 min",
+            "points": ["Joue autour des pics de niveau 2 et 4 avec ton roam.", "Si le jungler adverse n'est pas visible, recule d'un buisson."]
+          },
+          {
+            "periode": "5-8 min",
+            "points": ["Première tour dès que possible, puis rotation vers le mid ou la Tortue.", "Farme les vagues latérales quand il n'y a pas d'objectif."]
+          },
+          {
+            "periode": "8-12 min",
+            "points": [
+              {"texte": "Seigneur (~8:00) : tu fais les dégâts sur le Seigneur, positionné derrière ton équipe.", "aVerifier": true},
+              "Pic d'objets (2e-3e objet) : c'est là que tu forces les combats."
+            ]
+          },
+          {
+            "periode": "12 min +",
+            "points": ["Tape la cible la plus proche en sécurité, jamais en premier.", "Objet de survie (Immortalité) contre beaucoup de burst."]
+          }
+        ],
+        "situations": {
+          "avance": [
+            "Prends la tour et tourne : ton avance doit devenir des objectifs.",
+            "Pousse les vagues latérales avec vision, sans dépasser la moitié de la carte seul."
+          ],
+          "egalite": ["Farm optimal et sécurité : ne meurs pas avant ton 2e objet.", "Joue avec ton roam aux pics de niveau."],
+          "retard": ["Freeze devant ta tour, farm sous la tour, attends ton jungler.", "Objet défensif plus tôt et positionnement très prudent en teamfight."]
+        },
+        "draft": [
+          "Tireur qui monte en puissance si ton équipe tient le début ; tireur fort tôt sinon.",
+          "Contre beaucoup d'assassins : tireur avec mobilité ou auto-protection.",
+          "Contre beaucoup de tanks : tireur anti-tank (dégâts en % de PV)."
+        ]
       }
     }
   ],
