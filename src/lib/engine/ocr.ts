@@ -193,3 +193,134 @@ export function parseHeroStats(text: string, heroes: { slug: string; name: strin
   }
   return out;
 }
+
+// ------------------------------------------------------------------ Écran « Héros favoris » (cartes)
+export type Scope = "saison" | "total";
+export interface FavoriteHeroGuess {
+  hero: string;
+  matches: number | null;
+  winRate: number | null;
+  power: number | null;
+}
+
+/**
+ * Devine l'onglet affiché (« Saison actuelle » ou « Toutes les saisons ») :
+ * dans le jeu, l'onglet sélectionné est lu de travers par l'OCR alors que l'autre est net.
+ * On regarde donc lequel des deux libellés est lu proprement. null si on ne peut pas trancher.
+ */
+export function guessScope(text: string): Scope | null {
+  const t = norm(text);
+  const season = /saison actuelle/.test(t);
+  const all = /toutes (les )?saisons/.test(t);
+  if (season && !all) return "total";
+  if (all && !season) return "saison";
+  return null;
+}
+
+/** Noms de héros trouvés dans une ligne, dans l'ordre d'apparition (les plus longs d'abord, sans chevauchement). */
+function heroesInLine(line: string, heroes: { slug: string; name: string }[]) {
+  const l = norm(line);
+  const found: { slug: string; at: number; end: number }[] = [];
+  for (const h of [...heroes].sort((a, b) => b.name.length - a.name.length)) {
+    if (h.name.length < 3) continue;
+    const re = new RegExp(`(^|[^a-z])(${norm(h.name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?=[^a-z]|$)`, "g");
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(l))) {
+      const at = m.index + m[1].length;
+      const end = at + m[2].length;
+      if (!found.some((f) => at < f.end && end > f.at)) found.push({ slug: h.slug, at, end });
+    }
+  }
+  return found.sort((a, b) => a.at - b.at).map((f) => f.slug);
+}
+
+/**
+ * Cartes « Héros favoris » : une ligne de noms, puis pour chaque carte « Puissance de héros N »,
+ * « Parties N », « Taux de victoire X % », lus colonne par colonne. Les cartes coupées (sans chiffres) sont ignorées.
+ */
+export function parseFavoriteHeroes(text: string, heroes: { slug: string; name: string }[]): FavoriteHeroGuess[] {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const out: FavoriteHeroGuess[] = [];
+  const nums = (l: string, re: RegExp) => [...norm(l).matchAll(re)].map((m) => Number(m[1].replace(",", ".")));
+  for (let i = 0; i < lines.length; i++) {
+    const names = heroesInLine(lines[i], heroes);
+    if (!names.length) continue;
+    const next = lines.slice(i + 1, i + 5);
+    const parties = next.flatMap((l) => nums(l, /parties\D{0,4}(\d{1,5})/g));
+    if (!parties.length) continue; // pas une ligne de cartes (ex. panneau de gauche)
+    const wr = next.flatMap((l) => nums(l, /victoire\D{0,4}(\d{1,3}(?:[.,]\d{1,2})?)\s*%/g));
+    const power = next.flatMap((l) => nums(l, /puissance de h\S*ros\D{0,4}(\d{1,6})/g));
+    names.forEach((slug, k) => {
+      if (k >= parties.length || out.some((o) => o.hero === slug)) return;
+      out.push({ hero: slug, matches: parties[k] ?? null, winRate: wr[k] != null && wr[k] <= 100 ? wr[k] : null, power: power[k] ?? null });
+    });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ Écran « Statistiques » (profil)
+export interface ProfileStatsGuess {
+  parties: number | null;
+  winRate: number | null;
+  mvp: number | null;
+  legendaire: number | null;
+  sauvage: number | null;
+  maniaque: number | null;
+  tripleMeurtre: number | null;
+  doubleMeurtre: number | null;
+  mvpPerdant: number | null;
+  eliminationsMax: number | null;
+  assistancesMax: number | null;
+  serieMax: number | null;
+  sangPur: number | null;
+  degatsMinMax: number | null;
+  degatsSubisMinMax: number | null;
+  orMinMax: number | null;
+}
+export const PROFILE_STATS_FR: Record<keyof ProfileStatsGuess, string> = {
+  parties: "Parties",
+  winRate: "Taux de victoire (%)",
+  mvp: "MVP",
+  legendaire: "Légendaire",
+  sauvage: "Sauvage",
+  maniaque: "Maniaque",
+  tripleMeurtre: "Triple meurtre",
+  doubleMeurtre: "Double meurtre",
+  mvpPerdant: "MVP perdant",
+  eliminationsMax: "Éliminations (max)",
+  assistancesMax: "Assistances (max)",
+  serieMax: "Série de victoires (max)",
+  sangPur: "Sang pur",
+  degatsMinMax: "Dégâts / min (max)",
+  degatsSubisMinMax: "Dégâts subis / min (max)",
+  orMinMax: "Or / min (max)",
+};
+
+/** Écran « Statistiques » du profil : les trois cercles (parties, taux de victoire, MVP) et le tableau. */
+export function parseProfileStats(text: string): ProfileStatsGuess {
+  const t = norm(text);
+  const one = (re: RegExp) => {
+    const m = t.match(re);
+    return m ? Number(m[1].replace(",", ".")) : null;
+  };
+  const top = t.match(/(?:^|\n)\D*?(\d{1,6})\s+(\d{1,3}[.,]\d{1,2})\s*%\s+(\d{1,5})(?:\s|$)/);
+  const dgt = t.match(/dgt\s*\/\s*min\s*\(max\)\s*(\d{2,6})\D+(\d{2,6})/);
+  return {
+    parties: top ? Number(top[1]) : null,
+    winRate: top ? Number(top[2].replace(",", ".")) : null,
+    mvp: top ? Number(top[3]) : null,
+    legendaire: one(/legendaire\D{0,6}(\d+)/),
+    sauvage: one(/sauvage\D{0,6}(\d+)/),
+    maniaque: one(/maniaque\D{0,6}(\d+)/),
+    tripleMeurtre: one(/triple meurtre\D{0,6}(\d+)/),
+    doubleMeurtre: one(/double meurtre\D{0,6}(\d+)/),
+    mvpPerdant: one(/mvp\s*-\s*perdant\D{0,6}(\d+)/),
+    eliminationsMax: one(/eliminations\s*\(max\)\D{0,6}(\d+)/),
+    assistancesMax: one(/assistances\s*\(max\)\D{0,6}(\d+)/),
+    serieMax: one(/serie de victoires?\s*\(max\)\D{0,6}(\d+)/),
+    sangPur: one(/sang pur\D{0,6}(\d+)/),
+    degatsMinMax: dgt ? Number(dgt[1]) : one(/dgt\s*\/\s*min\s*\(max\)\D{0,6}(\d+)/),
+    degatsSubisMinMax: dgt ? Number(dgt[2]) : null,
+    orMinMax: one(/piece d.or\s*\/\s*min\s*\(max\)\D{0,6}(\d+)/),
+  };
+}

@@ -80,8 +80,29 @@ export interface Player {
   pool: Record<Lane, string[]>;
   /** Pseudo dans le jeu : sert à retrouver ta ligne sur la capture de fin de partie. */
   pseudo?: string;
-  /** Statistiques de héros du profil du jeu (importées par capture). */
-  heroStats?: Record<string, { matches: number | null; winRate: number | null; at: string }>;
+  /** Statistiques de héros du profil du jeu, toutes saisons (importées par capture). */
+  heroStats?: Record<string, HeroGameStat>;
+  /** Statistiques de héros de la saison en cours (capture « Héros favoris », onglet Saison actuelle). */
+  heroStatsSaison?: Record<string, HeroGameStat>;
+  /** Relevés de l'écran « Statistiques » du jeu (saison / toutes saisons), du plus ancien au plus récent. */
+  releves?: ProfileReleve[];
+  /** Lanes principales du joueur (servent au mode Solo et aux conseils). */
+  lanesPrincipales?: Lane[];
+  /** Notes personnelles par héros (fiche champion). */
+  notesHeros?: Record<string, string>;
+}
+
+export interface HeroGameStat {
+  matches: number | null;
+  winRate: number | null;
+  /** « Puissance de héros » affichée par le jeu. */
+  power?: number | null;
+  at: string;
+}
+export interface ProfileReleve {
+  at: string;
+  scope: "saison" | "total";
+  stats: Partial<Record<string, number | null>>;
 }
 
 export interface PersonalData {
@@ -98,7 +119,7 @@ export interface PersonalData {
   /** Les deux joueurs du duo (pools de héros). */
   players: Player[];
   /** Préférences : mode duo, anti-tilt, dernière bannière anti-tilt masquée. */
-  prefs: { duo: boolean; antiTilt: boolean; antiTiltMasqueA?: string | null; etoiles?: { valeur: number; at: string } | null; objectifEtoiles?: number | null; rolesDraft?: Partial<Record<"moi" | "elle", Lane | null>> };
+  prefs: { duo: boolean; antiTilt: boolean; antiTiltMasqueA?: string | null; etoiles?: { valeur: number; at: string } | null; objectifEtoiles?: number | null; rolesDraft?: Partial<Record<"moi" | "elle", Lane | null>>; skins?: Record<string, string | null> };
   /** Dernière draft (pour l'aide-mémoire en partie). */
   derniereDraft?: { allies: string[]; enemies: string[]; at: string } | null;
   /** Checklists du coaching, par rôle : cases cochées + réussites cumulées. */
@@ -121,8 +142,8 @@ export const EMPTY: PersonalData = {
   patches: [],
   packages: [],
   players: [
-    { id: "moi", nom: "Moi", pool: { exp: [], jungle: [], mid: [], roam: [], gold: [] } },
-    { id: "elle", nom: "Ma conjointe", pool: { exp: [], jungle: [], mid: [], roam: [], gold: [] } },
+    { id: "moi", nom: "Moi", pool: { exp: [], jungle: [], mid: [], roam: [], gold: [] }, lanesPrincipales: ["roam", "exp"] },
+    { id: "elle", nom: "Ma conjointe", pool: { exp: [], jungle: [], mid: [], roam: [], gold: [] }, lanesPrincipales: ["mid", "gold"] },
   ],
   prefs: { duo: true, antiTilt: true, antiTiltMasqueA: null, rolesDraft: { moi: null, elle: null } },
   derniereDraft: null,
@@ -292,15 +313,36 @@ export const personal = {
     update((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, pseudo: pseudo.trim().slice(0, 32) } : p)) }));
   },
   /** Enregistre les statistiques de héros lues sur une capture (remplace les anciennes valeurs de ces héros). */
-  saveHeroStats(id: Player["id"], rows: { hero: string; matches: number | null; winRate: number | null }[]) {
+  saveHeroStats(id: Player["id"], rows: { hero: string; matches: number | null; winRate: number | null; power?: number | null }[], scope: "saison" | "total" = "total") {
     const at = now();
+    const field = scope === "saison" ? "heroStatsSaison" : "heroStats";
     update((s) => ({
       ...s,
-      players: s.players.map((p) => (p.id === id ? { ...p, heroStats: { ...(p.heroStats ?? {}), ...Object.fromEntries(rows.map((r) => [r.hero, { matches: r.matches, winRate: r.winRate, at }])) } } : p)),
+      players: s.players.map((p) => (p.id === id ? { ...p, [field]: { ...(p[field] ?? {}), ...Object.fromEntries(rows.map((r) => [r.hero, { matches: r.matches, winRate: r.winRate, power: r.power ?? null, at }])) } } : p)),
     }));
   },
-  removeHeroStat(id: Player["id"], hero: string) {
-    update((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, heroStats: Object.fromEntries(Object.entries(p.heroStats ?? {}).filter(([k]) => k !== hero)) } : p)) }));
+  /** Ajoute un relevé de l'écran « Statistiques » du jeu (on garde l'historique pour suivre la progression). */
+  saveProfileStats(id: Player["id"], scope: "saison" | "total", stats: Partial<Record<string, number | null>>) {
+    update((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, releves: [...(p.releves ?? []), { at: now(), scope, stats }].slice(-60) } : p)) }));
+  },
+  deleteProfileStats(id: Player["id"], at: string) {
+    update((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, releves: (p.releves ?? []).filter((r) => r.at !== at) } : p)) }));
+  },
+  /** Lanes principales d'un joueur (ordre = priorité). */
+  setMainLanes(id: Player["id"], lanes: Lane[]) {
+    update((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, lanesPrincipales: lanes } : p)) }));
+  },
+  /** Note personnelle sur un héros (fiche champion). */
+  setHeroNote(id: Player["id"], hero: string, text: string) {
+    update((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, notesHeros: { ...(p.notesHeros ?? {}), [hero]: text.slice(0, 2000) } } : p)) }));
+  },
+  /** Skin affiché pour un héros (adresse de l'image), ou null pour le portrait par défaut. */
+  setSkin(hero: string, url: string | null) {
+    update((s) => ({ ...s, prefs: { ...s.prefs, skins: { ...(s.prefs.skins ?? {}), [hero]: url } } }));
+  },
+  removeHeroStat(id: Player["id"], hero: string, scope: "saison" | "total" = "total") {
+    const field = scope === "saison" ? "heroStatsSaison" : "heroStats";
+    update((s) => ({ ...s, players: s.players.map((p) => (p.id === id ? { ...p, [field]: Object.fromEntries(Object.entries(p[field] ?? {}).filter(([k]) => k !== hero)) } : p)) }));
   },
   /** Modifie une partie du journal (annotations, note, correction). */
   updateMatch(id: number, patch: Partial<Omit<Match, "id">>) {
