@@ -41,7 +41,7 @@ export const ARCHETYPE_ITEMS: Record<Archetype, string[]> = {
   "mage-melee": ["arcane-boots", "concentrated-energy", "clock-of-destiny", "holy-crystal", "divine-glaive", "athenas-shield"],
   "assassin-phys": ["tough-boots", "hunter-strike", "blade-of-the-heptaseas", "endless-battle", "malefic-roar", "blade-of-despair"],
   "assassin-magic": ["tough-boots", "genius-wand", "starlium-scythe", "holy-crystal", "lightning-truncheon", "divine-glaive"],
-  "fighter-phys": ["warrior-boots", "war-axe", "hunter-strike", "bloodlust-axe", "queens-wings", "immortality"],
+  "fighter-phys": ["warrior-boots", "war-axe", "hunter-strike", "brute-force-breastplate", "queens-wings", "immortality"],
   "fighter-magic": ["tough-boots", "concentrated-energy", "starlium-scythe", "holy-crystal", "radiant-armor", "immortality"],
   tank: ["tough-boots", "dominance-ice", "antique-cuirass", "athenas-shield", "radiant-armor", "immortality"],
   support: ["demon-shoes", "enchanted-talisman", "fleeting-time", "oracle", "athenas-shield", "immortality"],
@@ -128,7 +128,7 @@ export function adaptBuild(hero: Hero, enemies: Hero[], lane: Lane | null, flags
     if (archetype !== "tank" && archetype !== "support") apply(it, "Pénétration / dégâts en % PV contre une équipe résistante.", flags.heavyArmor || flags.heavyMagicDef ? "défenses adverses élevées" : `${s.tanks} héros très résistants`);
   }
   if (s.physical >= 3) {
-    const it = squishy ? (hero.damage === "M" ? "winter-crown" : "wind-of-nature") : s.burst >= 2 ? "twilight-armor" : "antique-cuirass";
+    const it = squishy ? (hero.damage === "M" ? "winter-crown" : "wind-of-nature") : s.burst >= 2 ? "blade-armor" : "antique-cuirass";
     apply(it, "Dégâts adverses majoritairement physiques.", `${s.physical} source(s) physique(s)`);
   }
   if (s.magic >= 3) {
@@ -176,7 +176,7 @@ export function counterItems(enemies: Hero[]): CounterNeed[] {
   if (healers.length) out.push({ besoin: "Réduction de soins", items: ["Sea Halberd", "Glowing Wand", "Dominance Ice"], pourquoi: `Soins / sustain : ${names(healers)}` });
   if (shields.length) out.push({ besoin: "Anti-bouclier", items: ["Dominance Ice"], pourquoi: `Boucliers : ${names(shields)}` });
   if (magic.length >= 3) out.push({ besoin: "Défense magique", items: ["Athena's Shield", "Radiant Armor", "Tough Boots"], pourquoi: `${magic.length} sources magiques : ${names(magic)}` });
-  if (physical.length >= 3) out.push({ besoin: "Défense physique", items: ["Antique Cuirass", "Blade Armor", "Twilight Armor", "Warrior Boots"], pourquoi: `${physical.length} sources physiques : ${names(physical)}` });
+  if (physical.length >= 3) out.push({ besoin: "Défense physique", items: ["Antique Cuirass", "Blade Armor", "Warrior Boots"], pourquoi: `${physical.length} sources physiques : ${names(physical)}` });
   if (tanks.length >= 2) out.push({ besoin: "Pénétration / % PV", items: ["Malefic Roar", "Divine Glaive", "Demon Hunter Sword"], pourquoi: `Héros très résistants : ${names(tanks)}` });
   if (burst.length >= 2) out.push({ besoin: "Survie contre le burst", items: ["Immortality", "Wind of Nature", "Winter Crown", "Sort Aegis"], pourquoi: `Gros burst : ${names(burst)}` });
   if (ccTotal >= 10) out.push({ besoin: "Contre les contrôles", items: ["Tough Boots", "Sort Purify"], pourquoi: `Beaucoup de contrôles (total ${ccTotal})` });

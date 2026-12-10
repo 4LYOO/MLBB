@@ -1,29 +1,120 @@
 {
   "meta": {
-    "patch": "2.2.16a",
-    "saison": "Season 42",
-    "dateMaj": "2026-11-08",
-    "sources": ["Dossier de sources MLBB 2026 (rapport du 8 nov. 2026)", "Connaissance éditoriale MLBB Companion (à vérifier)"],
+    "patch": "2.2.23",
+    "saison": "non précisée (à vérifier en jeu)",
+    "dateMaj": "2026-12-10",
+    "sources": [
+      "MLBBHub – patch notes 2.2.23 (serveur original, 11/11/2026), lues le 10/12/2026",
+      "mlbb.io (liste des héros, statistiques Mythical Glory+), relevé du 10/12/2026",
+      "Connaissance éditoriale MLBB Companion (à vérifier)"
+    ],
     "note": "Profils 0–3 et étiquettes : estimations éditoriales utilisées par le draft. Les stats chiffrées (win/pick/ban rate) viennent de la synchro automatique, pas de ce fichier.",
-    "images": "Portraits des héros : CDN officiel du site Mobile Legends (adresses relevées à la main via la liste mlbb.io le 16/11/2026). Les images ne sont pas copiées dans le dépôt : l'iPhone les charge directement."
+    "images": "Portraits des héros : CDN officiel du site Mobile Legends (adresses relevées à la main via la liste mlbb.io, mises à jour le 10/12/2026). Les images ne sont pas copiées dans le dépôt : l'iPhone les charge directement."
   },
   "metaParRole": {
-    "_explication": "Héros méta par lane, affichés dans le coaching. Liste initiale = 5 meilleurs tiers calculés sur les stats synchronisées (mlbb.io, Mythical Glory+, 7 jours, données du 08/11/2026). À revoir à chaque patch (voir MISE-A-JOUR.md).",
-    "source": "mlbb.io · Mythical Glory+ · 7 jours · 08/11/2026",
+    "_explication": "Héros méta par lane, affichés dans le coaching : 5 meilleurs tiers calculés sur les stats synchronisées (mlbb.io, Mythical Glory+, 7 jours, données du 09/12/2026). À revoir à chaque patch (voir MISE-A-JOUR.md).",
+    "source": "mlbb.io · Mythical Glory+ · 7 jours · 09/12/2026",
     "aVerifier": true,
-    "exp": ["masha", "argus", "aulus", "lukas", "gloo"],
-    "jungle": ["aulus", "lukas", "sun", "saber", "ling"],
-    "mid": ["valir", "kadita", "gord", "eudora", "odette"],
-    "roam": ["marcel", "rafaela", "floryn", "carmilla", "khufra"],
-    "gold": ["obsidia", "bruno", "popol-and-kupa", "irithel", "moskov"]
+    "exp": ["masha", "argus", "sun", "freya", "aulus"],
+    "jungle": ["sun", "saber", "freya", "aulus", "fredrinn"],
+    "mid": ["valir", "xavier", "lunox", "gord", "eudora"],
+    "roam": ["marcel", "khufra", "floryn", "minotaur", "diggie"],
+    "gold": ["bruno", "obsidia", "irithel", "hanabi", "melissa"]
   },
   "changements": {
     "_explication": "Écran « Nouveautés du patch ». Recopie ici les changements des patch notes officielles (un objet par changement). type = buff, nerf, ajustement, nouveau ou objet. hero = slug du héros (facultatif). Exemple : {\"type\": \"buff\", \"hero\": \"layla\", \"texte\": \"Dégâts de la 2e compétence augmentés\"}",
-    "patch": "2.2.16a",
-    "date": null,
-    "source": null,
+    "patch": "2.2.23",
+    "date": "2026-11-11",
+    "source": "MLBBHub – patch notes 2.2.23 (serveur original, 11/11/2026), lues le 10/12/2026",
     "aVerifier": true,
-    "liste": []
+    "liste": [
+      {
+        "type": "ajustement",
+        "hero": "popol-and-kupa",
+        "texte": "Refonte : Kupa évolue avec le niveau de Popol, Popol peut monter sur Kupa pour se déplacer ; nouveau passif « We Are Friends »."
+      },
+      {
+        "type": "buff",
+        "hero": "xavier",
+        "texte": "Dégâts de Mystic Field fortement augmentés (440-690, +65 % à +130 % de la puissance magique) et appliqués à l'activation ; +60 % de vitesse avec le passif ; temps de récupération d'animation des compétences 1 et 2 réduit de moitié."
+      },
+      {
+        "type": "buff",
+        "hero": "lunox",
+        "texte": "Passif plus fort en fin de partie ; dégâts en % de la compétence 2 augmentés (3,5-5 %) ; ultime : moins de dégâts de base mais meilleur ratio (+135 % de la puissance magique) ; dash plus rapide."
+      },
+      {
+        "type": "buff",
+        "hero": "freya",
+        "texte": "Plus forte hors de l'ultime : attaques renforcées pendant l'ultime à 100-200 (+70 % de l'attaque physique) et +30 de vitesse, mais ultime plus long à recharger (60-44 s) et sans soin sur attaque."
+      },
+      {
+        "type": "buff",
+        "hero": "aldous",
+        "texte": "Compétence 2 : recharge 8 s à tous les niveaux (au lieu de 12-9,5 s) et réduction des dégâts 30-55 % (au lieu de 30 %)."
+      },
+      {
+        "type": "buff",
+        "hero": "kaja",
+        "texte": "Ultime retravaillé : les ennemis ont plus de temps pour sortir de la zone mais l'immunité aux contrôles ne l'évite plus ; vol plus long et plus mobile."
+      },
+      {
+        "type": "buff",
+        "hero": "melissa",
+        "texte": "Retour partiel du dernier nerf : transfert de dégâts de la compétence 2 à 50-60 % (au lieu de 52 %)."
+      },
+      {
+        "type": "nerf",
+        "hero": "gloo",
+        "texte": "Immobilisation de la compétence 1 réduite (0,8 → 0,6 s), dégâts d'explosion réduits, transfert de dégâts de la compétence 3 à 60 % (au lieu de 80 %)."
+      },
+      {
+        "type": "nerf",
+        "hero": "masha",
+        "texte": "Ralentissement déplacé sur la compétence 2 (trajectoire plus étroite) ; dégâts des compétences 1 et 2, bonus de dégâts et soin du passif réduits."
+      },
+      {
+        "type": "nerf",
+        "hero": "atlas",
+        "texte": "Passif Frigid Breath : durée 5 → 4 s, gel toutes les 4 s (au lieu de 2,5 s) ; un peu plus de défenses pendant l'effet en compensation."
+      },
+      {
+        "type": "ajustement",
+        "hero": "lukas",
+        "texte": "Plus résistant (PV de base 2620, défense physique 23) ; compétence 1 : dégâts de base 400-800 mais ratio réduit (+60 %), soin porté à 8 % des PV max."
+      },
+      {
+        "type": "ajustement",
+        "hero": "karrie",
+        "texte": "Compétence 1 : bonus d'attaque réduit (90 → 20 %, entretenu 20 → 10 %) ; la compétence 2 détecte les héros pendant le dash ; +30 % de vitesse pendant l'ultime."
+      },
+      {
+        "type": "ajustement",
+        "hero": "kagura",
+        "texte": "Indicateur visuel de la distance maximale entre Kagura et son ombrelle amélioré (pas de changement chiffré)."
+      },
+      {"type": "ajustement", "hero": "uranus", "texte": "Les dégâts de zone des attaques de base deviennent des dégâts magiques."},
+      {
+        "type": "objet",
+        "texte": "Épaulière du châtiment (Chastise Pauldron) : réduction de la vitesse d'attaque de l'attaquant portée de 75 à 80 % (nerf)."
+      },
+      {"type": "objet", "texte": "Cuirasse antique (Antique Cuirass) : réduction des dégâts physiques de Deter portée de 6 à 8 % (buff)."},
+      {
+        "type": "ajustement",
+        "texte": "Talent Onde de choc (Concussive Blast) : 100 (+8 % des PV totaux au lieu de 7 %), mais 50 % de dégâts en moins sur les sbires."
+      },
+      {"type": "ajustement", "texte": "Sort Sprint : recharge réduite de 100 à 75 s."},
+      {
+        "type": "ajustement",
+        "texte": "Tortue : l'or et l'XP rapportés par la Tortue adverse sont nettement augmentés et partagés entre les alliés proches (chiffres non précisés)."
+      },
+      {
+        "type": "ajustement",
+        "texte": "Tourelle dorée : +2000 PV de base (au lieu de +1000) ; or d'équipe des tourelles extérieures 90 (au lieu de 100) et intérieures 120 (au lieu de 140)."
+      },
+      {"type": "ajustement", "texte": "Mythical Honor : les sbires de siège de la Gold Lane rapportent 60 % d'or en plus (au lieu de 40 %)."},
+      {"type": "nouveau", "texte": "Nouveau héros dans la liste mlbb.io : Hirara (assassin, jungle). Profil de draft estimé, à vérifier."}
+    ]
   },
   "heroes": [
     {
@@ -1873,6 +1964,20 @@
       "confiance": "low",
       "aVerifier": true,
       "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df7603c292198bf4aa7b551d401ea5c1.png"
+    },
+    {
+      "slug": "hirara",
+      "nom": "Hirara",
+      "roles": ["Assassin"],
+      "lanes": ["jungle"],
+      "degats": "P",
+      "portee": "M",
+      "difficulte": 3,
+      "profil": {"cc": 1, "mobilite": 2, "resistance": 1, "engage": 1, "protection": 0, "burst": 2, "sustain": 1, "early": 2, "mid": 2, "late": 1},
+      "tags": [],
+      "confiance": "low",
+      "aVerifier": true,
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_71224844b111f09367df00e4f9b97753.png"
     }
   ],
   "combos": [

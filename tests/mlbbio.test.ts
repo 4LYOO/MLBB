@@ -64,3 +64,13 @@ describe("connecteur mlbb.io", () => {
     expect(out.items).toEqual([{ slug: "antique-cuirass", name: "Antique Cuirass", category: "defense", price: 2170, stats: { PV: 924, "Défense physique": 40 }, passive: "Deter — …" }]);
   });
 });
+
+import { extractHeroPage as extractPage } from "@/lib/sync/mlbbio";
+describe("page héros mlbb.io : ordre des champs libre", () => {
+  it("retrouve l'objet même si « heroName » n'est pas le premier champ", () => {
+    const obj = { items: [{ id: 1, name: "A" }], heroName: "Aamon", initialHero: { hero_name: "Aamon", statistics: [{ win_rate: 49 }] } };
+    const payload = `0:["x",${JSON.stringify(obj)}]`;
+    const html = `<script>self.__next_f.push([1,${JSON.stringify(payload)}])</script>`;
+    expect(extractPage(html)?.initialHero?.hero_name).toBe("Aamon");
+  });
+});

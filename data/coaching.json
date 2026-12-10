@@ -1,7 +1,7 @@
 {
   "meta": {
-    "patch": "2.2.16a",
-    "dateMaj": "2026-11-15",
+    "patch": "2.2.23",
+    "dateMaj": "2026-12-10",
     "sources": ["Rédaction MLBB Companion (principes de jeu généraux)", "Liens de la base de connaissances (ONE Esports, MLBBHub guides, GuildOrder)"],
     "note": "Coaching orienté haut niveau (Mythique Immortel). Les points marqués aVerifier dépendent du patch (timings d'objectifs, objets) : à revérifier à chaque mise à jour du jeu.",
     "niveau": "Mythique Immortel"
@@ -114,7 +114,7 @@
             },
             {
               "contre": "Dégâts surtout physiques",
-              "items": ["Antique Cuirass", "Blade Armor", "Twilight Armor (contre les critiques)", "Warrior Boots"],
+              "items": ["Antique Cuirass", "Blade Armor", "Warrior Boots"],
               "quand": "Quand 3 adversaires ou plus font des dégâts physiques, ou qu'un tireur fed te fait fondre."
             },
             {
@@ -218,7 +218,7 @@
             },
             {
               "contre": "Dégâts surtout physiques",
-              "items": ["Antique Cuirass", "Blade Armor", "Twilight Armor (contre les critiques)", "Warrior Boots"],
+              "items": ["Antique Cuirass", "Blade Armor", "Warrior Boots"],
               "quand": "Quand 3 adversaires ou plus font des dégâts physiques, ou qu'un tireur fed te fait fondre."
             },
             {
@@ -318,7 +318,7 @@
             },
             {
               "contre": "Dégâts surtout physiques",
-              "items": ["Antique Cuirass", "Blade Armor", "Twilight Armor (contre les critiques)", "Warrior Boots"],
+              "items": ["Antique Cuirass", "Blade Armor", "Warrior Boots"],
               "quand": "Quand 3 adversaires ou plus font des dégâts physiques, ou qu'un tireur fed te fait fondre."
             },
             {
@@ -412,7 +412,7 @@
             },
             {
               "contre": "Dégâts surtout physiques",
-              "items": ["Antique Cuirass", "Blade Armor", "Twilight Armor (contre les critiques)", "Warrior Boots"],
+              "items": ["Antique Cuirass", "Blade Armor", "Warrior Boots"],
               "quand": "Quand 3 adversaires ou plus font des dégâts physiques, ou qu'un tireur fed te fait fondre."
             },
             {
@@ -502,7 +502,7 @@
             },
             {
               "contre": "Dégâts surtout physiques",
-              "items": ["Antique Cuirass", "Blade Armor", "Twilight Armor (contre les critiques)", "Warrior Boots"],
+              "items": ["Antique Cuirass", "Blade Armor", "Warrior Boots"],
               "quand": "Quand 3 adversaires ou plus font des dégâts physiques, ou qu'un tireur fed te fait fondre."
             },
             {
@@ -522,7 +522,7 @@
         "nom": "Tortue",
         "timing": "2:00",
         "respawn": "environ 2 min après sa mort, jusqu'à l'apparition du Seigneur",
-        "conseil": "Pousse ta vague avant, prends la vision de la rivière, puis groupez-vous à 3+.",
+        "conseil": "Pousse ta vague avant, prends la vision de la rivière, puis groupez-vous à 3+. Depuis 2.2.23, elle rapporte nettement plus d'or et d'XP, partagés entre alliés proches : soyez nombreux autour.",
         "aVerifier": true
       },
       {
