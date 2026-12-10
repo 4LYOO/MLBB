@@ -131,6 +131,8 @@ export interface Hero {
   /** Donnée incertaine (profil estimé, héros récent) : pastille « à vérifier » dans l'interface. */
   aVerifier?: boolean;
   portraitUrl: string | null;
+  /** Portrait d'origine quand un skin choisi le remplace (onglet Héros → Skin). */
+  defaultPortraitUrl?: string | null;
   profile: HeroProfile | null;
   sourceId: string;
   updatedAt: string;

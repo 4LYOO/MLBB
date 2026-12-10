@@ -47,7 +47,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  const model = useMemo(
+  const base = useMemo(
     () =>
       buildModel({
         packages: [...(history ? historyToPackages(history) : []), ...(published?.packages ?? []), ...me.packages.map((p) => p.data)],
@@ -56,6 +56,15 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       }),
     [published, history, me.packages, me.builds, me.patches],
   );
+  // Skins choisis (onglet Héros) : remplacent le portrait affiché partout dans l'appli.
+  const skins = me.prefs.skins;
+  const model = useMemo(() => {
+    const chosen = Object.entries(skins ?? {}).filter(([, v]) => !!v);
+    if (!chosen.length) return base;
+    const map = new Map(chosen);
+    const heroes = base.heroes.map((h) => (map.has(h.slug) ? { ...h, portraitUrl: map.get(h.slug)!, defaultPortraitUrl: h.portraitUrl } : h));
+    return { ...base, heroes, heroBySlug: new Map(heroes.map((h) => [h.slug, h])) };
+  }, [base, skins]);
 
   return <DataCtx.Provider value={{ model, status, published, error }}>{children}</DataCtx.Provider>;
 }

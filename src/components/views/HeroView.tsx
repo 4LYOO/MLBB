@@ -3,6 +3,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import { AVerifier, Bar, Card, HeroAvatar, Notice, PageHeader, Provenance, RoleBadge, TierBadge, Unavailable, fmtDate, fmtPct } from "@/components/ui";
 import { FavoriteButton, TrackRecent } from "@/components/hero/FavoriteButton";
+import { SkinPicker } from "@/components/hero/SkinPicker";
 import { ItemRow } from "@/components/hero/ItemRow";
 import { LineSeriesChart } from "@/components/charts/Charts";
 import { heroStatMatrix, matchupsOf, statHistory } from "@/lib/data/model";
@@ -113,6 +114,7 @@ function Inner({ slug }: { slug: string }) {
             actions={
               <>
                 <FavoriteButton kind="hero" refId={slug} />
+                <SkinPicker hero={hero} artwork={(details?.extras as { artwork?: string | null } | undefined)?.artwork ?? null} />
                 <Link className="btn-ghost" href={`/builds?hero=${slug}`}>
                   Builds
                 </Link>
