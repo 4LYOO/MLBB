@@ -3,7 +3,7 @@
  *  - quel héros entraîné prendre face à leur compo (et avec la tienne), et pourquoi ;
  *  - conseils précis pour la partie selon la phase et la situation.
  */
-import type { Hero, Tier } from "@/lib/domain";
+import type { Hero, Lane, Tier } from "@/lib/domain";
 import { matchup, synergy, type MatchupDatum } from "./draft";
 import { tierValue } from "./tier";
 
@@ -61,4 +61,83 @@ export function spikeAdvice(h: Hero, phase: Phase): string | null {
   if (now <= 1) return `${h.name} est faible à ce stade : joue sûr, farm et attends ton pic (${p.late >= 2 ? "fin de partie" : p.mid >= 2 ? "milieu de partie" : "objets clés"}).`;
   const peakPhase = p.early === peak ? "début de partie" : p.mid === peak ? "milieu de partie" : "fin de partie";
   return `${h.name} tient bien ce moment, mais son pic arrive en ${peakPhase} : prépare les objectifs de cette période.`;
+}
+
+// ------------------------------------------------------------------ Héros par lane
+/** Héros de la séance par lane (compatibilité : anciennes séances sans répartition). */
+export function heroesByLane(s: { lanes: Lane[]; heroes: string[]; heroesByLane?: Partial<Record<Lane, string[]>> }, lanesOf: (slug: string) => string[]): Record<string, string[]> {
+  if (s.heroesByLane) return Object.fromEntries(s.lanes.map((l) => [l, s.heroesByLane![l] ?? []]));
+  return Object.fromEntries(s.lanes.map((l, i) => [l, s.heroes.filter((h) => lanesOf(h).includes(l) || (i === 0 && !s.lanes.some((x) => lanesOf(h).includes(x))))]));
+}
+
+// ------------------------------------------------------------------ Duel de lane
+export interface LaneDuel {
+  hero: Hero;
+  value: number;
+  text: string;
+}
+
+/** Duels de lane : héros de la même lane que ton héros bat ou qui le battent (données mlbb.io, sinon mécaniques). */
+export function laneDuels(h: Hero, lane: Lane, ctx: { heroes: Hero[]; matchups?: MatchupDatum[]; tiers?: Record<string, Tier> }) {
+  const opps = ctx.heroes.filter((e) => e.slug !== h.slug && e.profile && !e.incomplete && e.lanes.includes(lane) && (!ctx.tiers || ctx.tiers[e.slug]));
+  const all = opps.map((e) => {
+    const m = matchup(h, e, ctx.matchups);
+    const r = m.reasons.filter((x) => (m.value >= 0 ? x.value > 0 : x.value < 0)).sort((a, b) => Math.abs(b.value) - Math.abs(a.value))[0];
+    return { hero: e, value: m.value, text: (r?.text ?? "").replace(/\.$/, "") };
+  });
+  const w = (e: Hero) => 0.5 + tierValue(ctx.tiers?.[e.slug]);
+  return {
+    gagne: all.filter((x) => x.value > 0.15).sort((a, b) => b.value * w(b.hero) - a.value * w(a.hero)).slice(0, 5),
+    perd: all.filter((x) => x.value < -0.15).sort((a, b) => a.value * w(a.hero) - b.value * w(b.hero)).slice(0, 5),
+  };
+}
+
+/**
+ * Plan face à ton adversaire direct : qui domine quand (profils early/mid/late), avantage du matchup,
+ * et quoi faire concrètement en lane.
+ */
+export function duelPlan(me: Hero, opp: Hero, matchups?: MatchupDatum[]): string[] {
+  const a = me.profile;
+  const b = opp.profile;
+  if (!a || !b) return [];
+  const m = matchup(me, opp, matchups);
+  const out: string[] = [];
+  const reason = m.reasons.sort((x, y) => Math.abs(y.value) - Math.abs(x.value))[0]?.text?.replace(/\.$/, "");
+  if (m.value >= 0.25) out.push(`Matchup favorable${reason ? ` (${reason})` : ""} : joue agressif, prends la priorité de vague et force les échanges.`);
+  else if (m.value <= -0.25) out.push(`Matchup défavorable${reason ? ` (${reason})` : ""} : ne force rien, farm sous ta tour et attends ton jungler ou ton pic.`);
+  else out.push("Matchup équilibré : la lane se gagne aux pics de niveau (2 et 4) et à la priorité de vague.");
+  const phase = (x: typeof a) => [x.early, x.mid, x.late];
+  const [ae, am, al] = phase(a);
+  const [be, bm, bl] = phase(b);
+  if (ae > be) out.push(`Tu es plus fort que ${opp.name} en début de partie : utilise ton avantage avant son pic (pression, plaques, Tortue).`);
+  else if (ae < be) out.push(`${opp.name} est plus fort que toi en début de partie : évite les échanges longs avant ton niveau 4 et ton premier objet.`);
+  if (al > bl) out.push(`Tu le domines en fin de partie : si la lane est difficile, tiens l'égalité, le temps joue pour toi.`);
+  else if (al < bl) out.push(`Il monte mieux en puissance que toi : termine la partie avant le late, force les objectifs au milieu de partie.`);
+  else if (am !== bm) out.push(am > bm ? "Ton pic arrive au milieu de partie : c'est là que tu dois forcer les combats." : `Son pic arrive au milieu de partie : sois prudent après son 2e objet.`);
+  if (b.mobility >= 3 && (me.profile!.tags.includes("lockdown") || me.profile!.tags.includes("antidash"))) out.push(`Garde ton contrôle pour le moment où ${opp.name} utilise sa mobilité.`);
+  if (b.cc >= 3) out.push(`${opp.name} a beaucoup de contrôle : reste hors de portée de son engage quand ton jungler n'est pas là.`);
+  if (b.sustain >= 3) out.push(`${opp.name} se soigne beaucoup : prends la réduction de soins tôt (Hallebarde des mers / Glace de domination).`);
+  return out;
+}
+
+// ------------------------------------------------------------------ Défis de maîtrise
+export interface Defi {
+  titre: string;
+  fait: boolean;
+  detail: string;
+}
+
+/** Défis progressifs pour devenir excellent sur un héros, mesurés avec tes chiffres. */
+export function masteryChallenges(stat: { matches: number | null; winRate: number | null } | undefined, journal: { result: "win" | "loss"; tags?: string[] }[]): Defi[] {
+  const n = stat?.matches ?? 0;
+  const wr = stat?.winRate ?? null;
+  const lanesWon = journal.filter((m) => m.tags?.includes("lane-gagnee")).length;
+  const carry = journal.filter((m) => m.tags?.includes("carry")).length;
+  return [
+    { titre: "20 parties cette saison", fait: n >= 20, detail: `${n}/20 : le minimum pour connaître ses pics et ses matchups.` },
+    { titre: "55 % de victoires sur 20 parties", fait: n >= 20 && (wr ?? 0) >= 55, detail: wr != null ? `Actuellement ${wr.toFixed(1).replace(".", ",")} % sur ${n} parties.` : "Importe tes « Héros favoris » pour le suivre." },
+    { titre: "50 parties à 55 % ou plus", fait: n >= 50 && (wr ?? 0) >= 55, detail: "Niveau « main » : le héros devient un pick de confiance en classé." },
+    { titre: "Gagner sa lane 5 fois (annotations)", fait: lanesWon >= 5, detail: `${lanesWon}/5 parties annotées « Lane gagnée ».` },
+    { titre: "Porter l'équipe 3 fois (annotations)", fait: carry >= 3, detail: `${carry}/3 parties annotées « J'ai carry ».` },
+  ];
 }

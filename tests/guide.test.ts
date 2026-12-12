@@ -49,3 +49,23 @@ describe("salle du temps", () => {
     expect(spikeAdvice(h("yu-zhong"), "late") ?? spikeAdvice(h("yu-zhong"), "early")).toBeTruthy();
   });
 });
+
+import { duelPlan, laneDuels, masteryChallenges, heroesByLane } from "@/lib/engine/seance";
+describe("salle du temps v2", () => {
+  const all = editorialHeroes();
+  const h = (s: string) => all.find((x) => x.slug === s)!;
+  it("duels de lane et plan face à l'adversaire direct", () => {
+    const d = laneDuels(h("yu-zhong"), "exp", { heroes: all });
+    expect(d.gagne.length + d.perd.length).toBeGreaterThan(0);
+    for (const x of [...d.gagne, ...d.perd]) expect(x.hero.lanes).toContain("exp");
+    expect(duelPlan(h("yu-zhong"), h("arlott")).length).toBeGreaterThan(1);
+  });
+  it("défis de maîtrise mesurés", () => {
+    const c = masteryChallenges({ matches: 47, winRate: 63.8 }, [{ result: "win", tags: ["lane-gagnee"] }]);
+    expect(c.filter((x) => x.fait).map((x) => x.titre)).toEqual(["20 parties cette saison", "55 % de victoires sur 20 parties"]);
+  });
+  it("répartit les anciennes séances par lane", () => {
+    const r = heroesByLane({ lanes: ["exp", "roam"], heroes: ["yu-zhong", "tigreal"] }, (s) => h(s).lanes);
+    expect(r).toEqual({ exp: ["yu-zhong"], roam: ["tigreal"] });
+  });
+});
