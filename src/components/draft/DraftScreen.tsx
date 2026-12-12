@@ -27,6 +27,7 @@ import {
   type DraftContext,
   type MatchupDatum,
   type Team,
+  type Recommendation,
 } from "@/lib/engine/draft";
 import { computeTiers } from "@/lib/engine/tier";
 import { DEFAULT_RANK, masteryOf, personalByHero } from "@/lib/data/views";
@@ -202,6 +203,13 @@ export function DraftScreen(p: DraftScreenProps) {
     return { title: `Meilleurs picks${who}`, items: recommend(ctxFor(allies, enemies, activeOwner, true), combos, 3) };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTarget?.team, activeTarget?.action, activeTarget?.slot, allies, enemies, ctxFor, combos, enemyRecord, activeOwner, players]);
+
+  // Classement complet pour l'emplacement allié ciblé (affiché sous les 3 suggestions).
+  const rankingRecs = useMemo(
+    () => (activeTarget?.team === "ally" && activeTarget.action === "pick" ? recommend(ctxFor(allies, enemies, activeOwner, true), combos, 60) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [activeTarget?.team, activeTarget?.action, activeTarget?.slot, allies, enemies, ctxFor, combos, activeOwner],
+  );
 
   // Mode duo : meilleur pick pour « elle » selon le pick de « moi ».
   const mySlot = owners.indexOf("moi");
@@ -616,6 +624,10 @@ export function DraftScreen(p: DraftScreenProps) {
             <span className="text-xs text-muted">{stepLabel}</span>
           </div>
           <SuggCards items={suggestions.items} />
+          {/* Classement : pas seulement le héros le plus fort de la méta */}
+          {activeTarget.team === "ally" && activeTarget.action === "pick" && (
+            <RankingList recs={rankingRecs} poolName={players.find((x) => x.id === activeOwner)?.nom ?? null} onPick={(slug) => place(slug)} />
+          )}
         </section>
       )}
       {done && <p className="text-center text-sm font-semibold text-good">Draft terminée.</p>}
@@ -784,6 +796,52 @@ export function DraftScreen(p: DraftScreenProps) {
           }}
           onClose={() => setPregame(false)}
         />
+      )}
+    </div>
+  );
+}
+
+/** Classement numéroté des picks (10, puis 25) ; filtre « pool du joueur » ; un tap = choisir. */
+function RankingList({ recs, poolName, onPick }: { recs: Recommendation[]; poolName: string | null; onPick: (slug: string) => void }) {
+  const [n, setN] = useState(10);
+  const [mine, setMine] = useState(false);
+  const list = (mine ? recs.filter((r) => r.inPool) : recs).slice(0, n);
+  return (
+    <div className="mt-3 border-t border-line pt-2">
+      <div className="mb-1.5 flex items-center gap-2">
+        <p className="label mb-0 flex-1">Classement</p>
+        {poolName && (
+          <div className="flex rounded-full bg-white/5 p-0.5 text-[11px]">
+            {[false, true].map((v) => (
+              <button key={String(v)} onClick={() => setMine(v)} className={clsx("min-h-8 rounded-full px-2.5", mine === v ? "glass-pill font-semibold" : "text-muted")}>
+                {v ? `Pool de ${poolName}` : "Tous"}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      <ol className="space-y-1">
+        {list.map((r, i) => (
+          <li key={r.hero.slug}>
+            <button onClick={() => onPick(r.hero.slug)} className="flex min-h-11 w-full items-center gap-2 rounded-xl px-1 text-left active:bg-white/5">
+              <span className="w-5 text-right text-xs font-bold tabular-nums text-muted">{i + 1}</span>
+              <HeroAvatar hero={r.hero} size={30} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold">
+                  {r.hero.name} {r.inPool && <span className="text-gold">★</span>}
+                </span>
+                <span className="block truncate text-[11px] text-muted">{r.short}</span>
+              </span>
+              <span className="text-sm font-bold tabular-nums text-gold">{r.score}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      {!list.length && <p className="text-xs text-muted">Aucun héros de ce pool n&apos;est disponible.</p>}
+      {n < 25 && list.length >= n && (
+        <button className="mt-1 text-xs text-primary" onClick={() => setN(25)}>
+          Voir plus (25) ›
+        </button>
       )}
     </div>
   );
