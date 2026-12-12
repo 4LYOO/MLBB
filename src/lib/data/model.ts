@@ -13,6 +13,7 @@
 import { DataPackageSchema, deriveProfile, type DataPackage } from "./schema";
 import { editorialHeroes } from "@/lib/engine/editorial";
 import { ITEM_DISPLAY } from "@/data/reference/items";
+import { tidySkill } from "./tidy";
 import { EDITORIAL_ITEMS } from "@/data/reference/items";
 import { SOURCES, VERIFIED_ON } from "@/data/reference/sources";
 import type { Hero, HeroStat, Period, Rank, Source, Tag } from "@/lib/domain";
@@ -194,7 +195,8 @@ export function buildModel({ packages, userBuilds = [], userPatches = [] }: Buil
       if (h.skills || h.baseStats || h.specialities || h.extras || h.ratings) {
         const prev = details.get(h.slug);
         details.set(h.slug, {
-          skills: h.skills ?? prev?.skills ?? null,
+          // Descriptions nettoyées des restes de wiki (« Main article », « Icon variants »…)
+          skills: (h.skills ?? prev?.skills ?? null)?.map((k) => ({ ...k, description: tidySkill(k.description, k.name) })) ?? null,
           baseStats: h.baseStats ?? prev?.baseStats ?? null,
           specialities: h.specialities ?? prev?.specialities ?? null,
           extras: h.extras || h.ratings ? { ...(h.extras ?? {}), ...(h.ratings ? { ratings: h.ratings as Record<string, number> } : {}) } : (prev?.extras ?? null),

@@ -11,13 +11,17 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import clsx from "clsx";
-import { Flame, Hourglass, Rocket, Swords, Target, Trophy, XCircle } from "lucide-react";
+import { BookOpen, Flame, Hourglass, Rocket, Swords, Target, Trophy, XCircle } from "lucide-react";
 import { Card, HeroAvatar, Notice } from "@/components/ui";
 import { personal, poolOf, usePersonal, type Seance } from "@/lib/client/store";
 import { COACHING_ROLES, texteDe, type Point } from "@/data/reference/coaching";
 import { counterItems } from "@/lib/engine/builds";
 import { championGuide } from "@/lib/engine/guide";
-import { rankTrained, spikeAdvice, PHASE_PERIODES, type Etat, type Phase } from "@/lib/engine/seance";
+import { duelPlan, heroesByLane, laneDuels, masteryChallenges, rankTrained, spikeAdvice, PHASE_PERIODES, type Etat, type Phase } from "@/lib/engine/seance";
+import { bestEmblem, communityBuild } from "@/lib/data/views";
+import { editorialVariants } from "@/lib/engine/builds";
+import { ItemIcon } from "@/components/hero/ItemRow";
+import { EmblemChip, TalentList } from "@/components/ui/GameBits";
 import { tierValue } from "@/lib/engine/tier";
 import { LANES, LANE_FR, ROLE_COLOR, type Hero, type Lane, type Role } from "@/lib/domain";
 import { DataGate } from "@/components/views/Loading";
@@ -75,17 +79,22 @@ function Preparation({ s }: { s: Seance | null }) {
   const who = s?.player ?? "moi";
   const player = me.players.find((p) => p.id === who)!;
   const lanes = s?.lanes?.length ? s.lanes : (player.lanesPrincipales ?? []).slice(0, 1);
-  const heroes = s?.heroes ?? [];
-  const set = (patch: Partial<Seance>) => personal.setSeance({ player: who, lanes, heroes, startedAt: null, ...patch });
-  const suggestions = useMemo(() => {
-    const pool = lanes.flatMap((l) => player.pool[l] ?? []);
+  const byLane = heroesByLane({ lanes, heroes: s?.heroes ?? [], heroesByLane: s?.heroesByLane }, (x) => g.model.heroBySlug.get(x)?.lanes ?? []);
+  const heroes = [...new Set(Object.values(byLane).flat())];
+  const set = (patch: Partial<Seance>) => personal.setSeance({ player: who, lanes, heroes, heroesByLane: byLane, startedAt: null, ...patch });
+  const setLaneHeroes = (l: Lane, list: string[]) => {
+    const next = { ...byLane, [l]: list };
+    set({ heroesByLane: next, heroes: [...new Set(Object.values(next).flat())] });
+  };
+  const suggestionsFor = (l: Lane) => {
+    const pool = player.pool[l] ?? [];
     const meta = g.heroes
-      .filter((h) => h.profile && lanes.some((l) => h.lanes.includes(l)))
+      .filter((h) => h.profile && h.lanes.includes(l))
       .sort((a, b) => tierValue(g.tiers[b.slug]) - tierValue(g.tiers[a.slug]))
-      .slice(0, 12)
+      .slice(0, 14)
       .map((h) => h.slug);
     return [...new Set([...pool, ...meta])];
-  }, [lanes, player, g]);
+  };
 
   return (
     <div className="space-y-3">
@@ -112,11 +121,13 @@ function Preparation({ s }: { s: Seance | null }) {
               })}
             </div>
           </div>
-          <div>
-            <p className="label">Héros à entraîner · 4 maximum</p>
-            <HeroSearch heroes={g.heroes.filter((h) => h.profile)} selected={heroes} onChange={(h) => set({ heroes: h })} max={4} suggestions={suggestions} />
-            <p className="mt-1 text-[11px] text-muted">Suggestions : tes héros de ces lanes, puis les plus forts du moment.</p>
-          </div>
+          {lanes.map((l) => (
+            <div key={l}>
+              <p className="label">Héros à entraîner en {LANE_FR[l]} · 5 maximum</p>
+              <HeroSearch heroes={g.heroes.filter((h) => h.profile)} selected={byLane[l] ?? []} onChange={(list) => setLaneHeroes(l, list)} max={5} suggestions={suggestionsFor(l)} placeholder={`Héros ${LANE_SHORT[l]}…`} />
+            </div>
+          ))}
+          {lanes.length > 0 && <p className="-mt-2 text-[11px] text-muted">Suggestions : tes héros de la lane, puis les plus forts du moment.</p>}
           <button className="btn-gold min-h-14 w-full text-base" disabled={!lanes.length || !heroes.length} onClick={() => set({ startedAt: new Date().toISOString(), coches: {} })}>
             <Rocket size={18} /> Entrer dans la Salle du temps
           </button>
@@ -155,12 +166,19 @@ function Active({ s }: { s: Seance }) {
       return [h.slug, st?.matches && st.winRate != null ? { games: st.matches, wins: Math.round((st.matches * st.winRate) / 100) } : { games: 0, wins: 0 }];
     }),
   );
-  const ranking = useMemo(() => rankTrained(trained, { enemies: enemyHeroes, allies: allyHeroes, combos: g.combos, matchups: g.matchups, tiers: g.tiers, personal: personalStats }), [trained, enemyHeroes, allyHeroes, g]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [scope, setScope] = useState<"seance" | "lane">("seance");
+  const laneHeroes = useMemo(() => g.heroes.filter((h) => h.profile && !h.incomplete && s.lanes.some((l) => h.lanes.includes(l)) && !allies.includes(h.slug) && !enemies.includes(h.slug)), [g, s.lanes, allies, enemies]);
+  const ranking = useMemo(
+    () => rankTrained(scope === "seance" ? trained : laneHeroes, { enemies: enemyHeroes, allies: allyHeroes, combos: g.combos, matchups: g.matchups, tiers: g.tiers, personal: personalStats }).slice(0, scope === "seance" ? 10 : 15),
+    [trained, laneHeroes, scope, enemyHeroes, allyHeroes, g], // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   // Booster
   const [heroSlug, setHeroSlug] = useState(s.heroes[0]);
   const [phase, setPhase] = useState<Phase>("early");
   const [etat, setEtat] = useState<Etat>("egalite");
+  const [opp, setOpp] = useState<string[]>([]);
+  const [masterySlug, setMasterySlug] = useState(s.heroes[0]);
   const hero = g.model.heroBySlug.get(heroSlug ?? "") ?? trained[0];
   const laneOfHero = (h: Hero) => s.lanes.find((l) => h.lanes.includes(l)) ?? s.lanes[0];
   const role = hero ? COACHING_ROLES.find((r) => r.id === laneOfHero(hero)) : undefined;
@@ -208,7 +226,7 @@ function Active({ s }: { s: Seance }) {
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
           {trained.map((h) => (
-            <HeroAvatar key={h.slug} hero={h} size={34} />
+            <HeroAvatar key={h.slug} hero={h} size={30} />
           ))}
           <span className="ml-auto text-sm">
             <b className="tabular-nums">{games.length}</b> partie(s){games.length > 0 && <> · <b className={wins / games.length >= 0.5 ? "text-good" : "text-bad"}>{Math.round((wins / games.length) * 100)} %</b></>}
@@ -237,14 +255,17 @@ function Active({ s }: { s: Seance }) {
             <HeroSearch heroes={g.heroes} selected={allies} onChange={setAllies} max={4} placeholder="Tes alliés…" />
           </div>
         </details>
+        <div className="mt-3">
+          <Seg value={scope} options={[["seance", "Mes héros de séance"], ["lane", "Toute la lane"]]} onChange={setScope} />
+        </div>
         <ol className="mt-3 space-y-2">
           {ranking.map((r, i) => (
             <li key={r.hero.slug} className={clsx("rounded-2xl border p-2.5", i === 0 ? "border-gold/50 bg-gold/10" : "border-white/10 bg-white/[0.03]")}>
               <div className="flex items-center gap-2.5">
+                <span className={clsx("w-6 text-center text-lg font-bold tabular-nums", i === 0 ? "text-gold" : "text-muted")}>{i + 1}</span>
                 <HeroAvatar hero={r.hero} size={40} />
-                <p className="flex-1 font-semibold">
-                  {i === 0 && enemies.length > 0 && <span className="mr-1 text-xs font-bold text-gold">PICK →</span>}
-                  {r.hero.name}
+                <p className="min-w-0 flex-1 truncate font-semibold">
+                  {r.hero.name} {scope === "lane" && s.heroes.includes(r.hero.slug) && <span className="text-xs text-gold">★ séance</span>}
                 </p>
                 <span className="text-xl font-bold tabular-nums text-gold">{r.score}</span>
               </div>
@@ -277,7 +298,15 @@ function Active({ s }: { s: Seance }) {
             </div>
             <Seg value={phase} options={[["early", "Début"], ["mid", "Milieu"], ["late", "Fin"]]} onChange={setPhase} />
             <Seg value={etat} options={[["avance", "En avance"], ["egalite", "Égalité"], ["retard", "En retard"]]} onChange={setEtat} />
+            <p className="label mb-0 pt-1">Ton adversaire direct (même lane)</p>
+            <HeroSearch heroes={g.heroes} selected={opp} onChange={setOpp} max={1} suggestions={enemies} placeholder="Héros en face de toi…" />
           </div>
+          {opp[0] && g.model.heroBySlug.get(opp[0]) && (
+            <div className="mt-3 rounded-2xl border border-bad/30 bg-bad/10 p-3">
+              <p className="label text-bad">Duel contre {g.model.heroBySlug.get(opp[0])!.name}</p>
+              <BigPoints items={duelPlan(hero, g.model.heroBySlug.get(opp[0])!, g.matchups)} />
+            </div>
+          )}
           <div className="mt-4 space-y-4">
             {spikeAdvice(hero, phase) && <p className="rounded-2xl border border-gold/40 bg-gold/10 p-3 text-[16px] font-semibold leading-snug">{spikeAdvice(hero, phase)}</p>}
             {periodes.map((t) => (
@@ -312,6 +341,9 @@ function Active({ s }: { s: Seance }) {
           </div>
         </Card>
       )}
+
+      {/* Maîtrise d'un héros : kit, duels de lane, build, défis */}
+      {trained.length > 0 && <Mastery trained={trained} slug={masterySlug ?? trained[0].slug} onSlug={setMasterySlug} lanes={s.lanes} player={s.player} />}
 
       {/* Objectifs de la séance */}
       <Card title={<span className="inline-flex items-center gap-2"><Target size={18} className="text-gold" /> Objectifs de la séance</span>} subtitle="Coche ce que tu réussis régulièrement pendant la séance">
@@ -376,5 +408,132 @@ function Active({ s }: { s: Seance }) {
         })}
       </Card>
     </div>
+  );
+}
+
+// ------------------------------------------------------------------ Maîtrise d'un héros
+function Mastery({ trained, slug, onSlug, lanes, player }: { trained: Hero[]; slug: string; onSlug: (s: string) => void; lanes: Lane[]; player: "moi" | "elle" }) {
+  const g = useGuideContext();
+  const me = usePersonal();
+  const p = me.players.find((x) => x.id === player)!;
+  const hero = trained.find((h) => h.slug === slug) ?? trained[0];
+  const [tab, setTab] = useState<"kit" | "duels" | "build" | "defis">("kit");
+  const lane = lanes.find((l) => hero.lanes.includes(l)) ?? (hero.lanes[0] as Lane);
+  const details = g.model.details.get(hero.slug);
+  const skills = details?.skills ?? [];
+  const duels = useMemo(() => laneDuels(hero, lane, g), [hero, lane, g]);
+  const cb = communityBuild(g.model, hero);
+  const build = cb?.check.ok ? cb.build.items : (editorialVariants(hero)[0]?.items ?? []);
+  const emb = hero.profile ? bestEmblem(g.model, hero) : null;
+  const stat = p.heroStatsSaison?.[hero.slug] ?? p.heroStats?.[hero.slug];
+  const journal = me.matches.filter((m) => (m.player ?? "moi") === player && m.hero === hero.slug);
+  const defis = masteryChallenges(stat, journal);
+  return (
+    <Card title={<span className="inline-flex items-center gap-2"><BookOpen size={18} className="text-gold" /> Maîtriser {hero.name}</span>} subtitle="Kit, duels de lane, build vérifié et défis pour devenir le meilleur sur ton héros">
+      <div className="mb-2 flex gap-1.5 overflow-x-auto" data-no-swipe>
+        {trained.map((h) => (
+          <button key={h.slug} onClick={() => onSlug(h.slug)} className={clsx("flex shrink-0 items-center gap-1.5 rounded-full border py-1 pl-1 pr-3 text-sm", h.slug === hero.slug ? "border-gold bg-gold/15 font-semibold" : "border-white/10")}>
+            <HeroAvatar hero={h} size={24} /> {h.name}
+          </button>
+        ))}
+      </div>
+      <Seg value={tab} options={[["kit", "Kit"], ["duels", "Duels"], ["build", "Build"], ["defis", "Défis"]]} onChange={setTab} />
+      <div className="mt-3">
+        {tab === "kit" &&
+          (skills.length ? (
+            <ul className="space-y-3">
+              {skills.map((k) => (
+                <li key={k.key + k.name}>
+                  <p className="font-semibold">
+                    {k.name} <span className="text-xs font-normal text-muted">({k.key}{k.cooldown ? ` · recharge ${k.cooldown}` : ""}{k.cost ? ` · coût ${k.cost}` : ""})</span>
+                  </p>
+                  {k.description && <p className="text-[13px] leading-snug text-ink-2">{k.description}</p>}
+                </li>
+              ))}
+              <li className="text-[11px] text-muted">Descriptions officielles en anglais (mlbb.io). Entraîne chaque combo en partie classique avant le classé.</li>
+            </ul>
+          ) : (
+            <p className="text-sm text-muted">Compétences indisponibles pour ce héros.</p>
+          ))}
+        {tab === "duels" && (
+          <div className="space-y-3">
+            <div>
+              <p className="label text-good">Tu bats en {LANE_FR[lane]}</p>
+              {duels.gagne.length ? (
+                <ul className="space-y-1.5">
+                  {duels.gagne.map((d) => (
+                    <li key={d.hero.slug} className="flex gap-2 text-sm">
+                      <HeroAvatar hero={d.hero} size={30} />
+                      <span className="min-w-0">
+                        <b>{d.hero.name}</b>
+                        {d.text && <span className="block text-xs text-ink-2">{d.text}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-xs text-muted">Pas d&apos;avantage net.</p>
+              )}
+            </div>
+            <div>
+              <p className="label text-bad">Te bat en {LANE_FR[lane]} (à bannir ou à jouer prudemment)</p>
+              {duels.perd.length ? (
+                <ul className="space-y-1.5">
+                  {duels.perd.map((d) => (
+                    <li key={d.hero.slug} className="flex gap-2 text-sm">
+                      <HeroAvatar hero={d.hero} size={30} />
+                      <span className="min-w-0">
+                        <b>{d.hero.name}</b>
+                        {d.text && <span className="block text-xs text-ink-2">{d.text}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-xs text-muted">Pas de counter net en lane.</p>
+              )}
+            </div>
+            <p className="text-[11px] text-muted">Choisis ton adversaire direct dans le Booster pour un plan de lane détaillé.</p>
+          </div>
+        )}
+        {tab === "build" && (
+          <div className="space-y-3">
+            <p className="text-xs text-muted">{cb?.check.ok ? "Build de la communauté mlbb.io, vérifié (cohérent avec les dégâts du héros)." : "Build de l'appli (le build mlbb.io n'est pas disponible ou incohérent)."}</p>
+            <div className="grid grid-cols-3 gap-2">
+              {build.map((x) => {
+                const it = g.model.items.find((i) => i.slug === x);
+                return (
+                  <div key={x} className="flex flex-col items-center gap-1 text-center text-[11px] leading-tight">
+                    {it && <ItemIcon item={it} size={40} />}
+                    {it?.name ?? x}
+                  </div>
+                );
+              })}
+            </div>
+            {emb && (
+              <div className="text-sm">
+                <EmblemChip name={emb.emblem} />
+                <span className="mt-1 block">
+                  <TalentList names={emb.talents} size={20} />
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+        {tab === "defis" && (
+          <ul className="space-y-2">
+            {defis.map((d) => (
+              <li key={d.titre} className="flex gap-2.5">
+                <span className={clsx("mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs", d.fait ? "border-good bg-good text-black" : "border-white/30 text-muted")}>{d.fait ? "✓" : ""}</span>
+                <span className="text-sm">
+                  <b>{d.titre}</b>
+                  <span className="block text-xs text-ink-2">{d.detail}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Card>
   );
 }

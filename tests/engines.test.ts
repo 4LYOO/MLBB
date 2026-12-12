@@ -105,3 +105,12 @@ describe("vérification d'un build", () => {
     expect(checkBuild({ name: "Layla", damage: "P" }, [{ slug: "b", name: "Berserker's Fury", stats: phys }]).ok).toBe(true);
   });
 });
+
+import { tidySkill } from "@/lib/data/tidy";
+describe("descriptions de compétences", () => {
+  it("retire les restes de wiki", () => {
+    expect(tidySkill("Main article: Flower of Hope, Lantern of Hope DewBuffDew's Lantern will increase attributes.After leaving combat. Icon variants", "Flower of Hope, Lantern of Hope")).toBe("Dew's Lantern will increase attributes. After leaving combat.");
+    expect(tidySkill("BurstBane infuses his weapon.[skill duration needed] Notes blah")).toBe("Bane infuses his weapon.");
+    expect(tidySkill("DebuffEach time Chang'e deals damage. Icon variants Stack scaling Property")).toBe("Each time Chang'e deals damage.");
+  });
+});

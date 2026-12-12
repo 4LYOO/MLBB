@@ -96,7 +96,10 @@ export interface Player {
 export interface Seance {
   player: "moi" | "elle";
   lanes: Lane[];
+  /** Tous les héros de la séance (toutes lanes confondues). */
   heroes: string[];
+  /** Héros entraînés par lane (5 maximum par lane). */
+  heroesByLane?: Partial<Record<Lane, string[]>>;
   /** Début de la séance (null = en préparation). */
   startedAt: string | null;
   /** Objectifs cochés (index de la checklist du rôle, par lane). */

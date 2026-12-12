@@ -12,6 +12,7 @@
  * Politesse : User-Agent identifiable, une requête à la fois, pause entre requêtes, reprise limitée.
  * mlbb.io indique tirer ses données du site officiel de Mobile Legends ; il n'est pas affilié à Moonton.
  */
+import { tidySkill } from "@/lib/data/tidy";
 import type { DataPackage } from "@/lib/data/schema";
 import type { Lane, Period, Rank, Role } from "@/lib/domain";
 
@@ -164,7 +165,7 @@ export function mapHeroPage(page: any, out: Pkg, nameToSlug: (n: string) => stri
           key: SKILL_KEY[s.skill_key] ?? String(s.skill_key),
           name: s.skill_key === "passive" && s.fandomName ? s.fandomName : s.name,
           type: s.type ?? undefined,
-          description: cleanSkill(s.description, [s.name, s.fandomName], String(s.type ?? "")) || undefined,
+          description: tidySkill(cleanSkill(s.description, [s.name, s.fandomName], String(s.type ?? ""))) || undefined,
           cooldown: s.cooldown ?? null,
           cost: s.cost ?? null,
         }))
