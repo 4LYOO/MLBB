@@ -1,7 +1,7 @@
 {
   "meta": {
-    "patch": "2.2.23",
-    "dateMaj": "2026-12-10",
+    "patch": "2.2.38",
+    "dateMaj": "2026-12-21",
     "sources": ["Rédaction MLBB Companion (principes de jeu généraux)", "Liens de la base de connaissances (ONE Esports, MLBBHub guides, GuildOrder)"],
     "note": "Coaching orienté haut niveau (Mythique Immortel), rédaction éditoriale MLBB Companion. Les sources externes (Reddit, ONE Esports) n'étaient pas lisibles depuis l'environnement de développement le 10/12/2026. Les points marqués aVerifier (timings d'objectifs) dépendent du patch.",
     "niveau": "Mythique Immortel"
@@ -209,7 +209,11 @@
           "Contrôle de la vision avant chaque Tortue : ton roam et toi entrez dans la rivière 20-30 s avant l'apparition.",
           "Objectif contre objectif : si l'adversaire prend la Tortue, prends une tour ou leur buff de l'autre côté ; ne force pas un 4v5.",
           "En teamfight, attends l'engage et les contrôles adverses, puis plonge sur le carry : l'assassin qui entre en premier meurt en premier.",
-          "Garde ton Châtiment pour les objectifs et les 50/50 ; un Châtiment raté sur la Tortue ou le Seigneur coûte la partie."
+          "Garde ton Châtiment pour les objectifs et les 50/50 ; un Châtiment raté sur la Tortue ou le Seigneur coûte la partie.",
+          {
+            "texte": "Depuis 2.2.38, chaque kill ou assist ajoute une charge de bénédiction (jusqu'à 40) : participer aux combats fait grandir ton Châtiment autant que farmer.",
+            "aVerifier": true
+          }
         ],
         "late": [
           {
@@ -296,7 +300,14 @@
           },
           {
             "periode": "2-5 min",
-            "points": ["Gank uniquement les lanes avec contrôle allié et vague poussée chez eux.", "Contre-jungle quand leur jungler est vu de l'autre côté."]
+            "points": [
+              "Gank uniquement les lanes avec contrôle allié et vague poussée chez eux.",
+              "Contre-jungle quand leur jungler est vu de l'autre côté.",
+              {
+                "texte": "Jusqu'à 5:00, tu subis +20 % de dégâts dans la jungle ennemie (2.2.38) : n'envahis qu'avec un vrai avantage numérique.",
+                "aVerifier": true
+              }
+            ]
           },
           {
             "periode": "5-8 min",
