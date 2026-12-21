@@ -3,14 +3,14 @@ import Link from "next/link";
 import { Card, HeroAvatar, PageHeader, Provenance, RoleBadge, TierBadge, Unavailable, fmtPct } from "@/components/ui";
 import { GroupedBarChart } from "@/components/charts/Charts";
 import { heroStatMatrix } from "@/lib/data/model";
-import { DEFAULT_RANK, statsContext } from "@/lib/data/views";
+import { DEFAULT_PERIOD, DEFAULT_RANK, statsContext } from "@/lib/data/views";
 import { useData } from "@/lib/client/data";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { DataGate } from "./Loading";
 import { profileTraits } from "@/lib/engine/meta";
 import { matchup } from "@/lib/engine/draft";
-import { DAMAGE_FR, LANE_FR, RANKS, RANK_FR, type Hero } from "@/lib/domain";
+import { DAMAGE_FR, LANE_FR, PERIOD_FR, RANKS, RANK_FR, type Hero } from "@/lib/domain";
 
 
 const PROFILE: [keyof NonNullable<Hero["profile"]>, string][] = [
@@ -43,12 +43,12 @@ function Inner() {
   const all = model.heroes;
   const raw = [...sps.getAll("h"), ...(sps.get("heroes")?.split(",") ?? [])].filter(Boolean);
   const sel = [...new Set(raw)].map((s) => all.find((h) => h.slug === s)).filter(Boolean).slice(0, 4) as Hero[];
-  const ctx = statsContext(model, DEFAULT_RANK, "7d");
+  const ctx = statsContext(model, DEFAULT_RANK, DEFAULT_PERIOD);
   const series = sel.map((h) => ({ key: h.slug, label: h.name }));
   const matrices = new Map(sel.map((h) => [h.slug, heroStatMatrix(model, h.slug)]));
-  const rankRows = RANKS.filter((r) => sel.some((h) => matrices.get(h.slug)!.some((m) => m.rank === r && m.period === "7d"))).map((r) => {
+  const rankRows = RANKS.filter((r) => sel.some((h) => matrices.get(h.slug)!.some((m) => m.rank === r && m.period === DEFAULT_PERIOD))).map((r) => {
     const row: Record<string, string | number | null> = { x: RANK_FR[r] };
-    for (const h of sel) row[h.slug] = matrices.get(h.slug)!.find((m) => m.rank === r && m.period === "7d")?.winRate ?? null;
+    for (const h of sel) row[h.slug] = matrices.get(h.slug)!.find((m) => m.rank === r && m.period === DEFAULT_PERIOD)?.winRate ?? null;
     return row;
   });
   const profRows = PROFILE.map(([k, l]) => {
@@ -181,11 +181,11 @@ function Inner() {
               </table>
             </div>
             <div className="mt-2">
-              <Provenance source={ctx.source} capturedAt={ctx.snap.capturedAt} rank="all" period="7d" stale={ctx.stale} />
+              <Provenance source={ctx.source} capturedAt={ctx.snap.capturedAt} rank="all" period={DEFAULT_PERIOD} stale={ctx.stale} />
             </div>
           </Card>
           <div className="grid gap-4 lg:grid-cols-2">
-            <Card title="Performance selon le rang" subtitle="Win rate, 7 jours">
+            <Card title="Performance selon le rang" subtitle={`Win rate, ${PERIOD_FR[DEFAULT_PERIOD]}`}>
               {rankRows.length ? <GroupedBarChart data={rankRows} series={series} unit=" %" /> : <Unavailable reason="Aucune statistique par rang importée pour ces héros." />}
             </Card>
             <Card title="Profils de jeu" subtitle="Référentiel éditorial, échelle 0–3">

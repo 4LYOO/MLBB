@@ -55,8 +55,11 @@ Chaque fichier commence par un en-tête `meta` :
 6. **Objets / emblèmes modifiés** : `items.json`, et les builds de base de `coaching.json → roles[…] → sections.builds`.
 7. **Timings d'objectifs** (Tortue, Seigneur…) : `coaching.json → aideMemoire.objectifs`.
    Vérifie-les dans les patch notes, puis passe `"aVerifier"` à `false`.
-8. **(Facultatif) Remise en forme** : sur ordinateur, `node scripts/format-json.mjs` garde les fichiers lisibles.
-9. **Enregistre** (« Commit changes » sur GitHub). Le site se reconstruit tout seul en quelques minutes ;
+8. **Début de saison** : chez mlbb.io, les stats 7/15/30 jours restent sur l'ancien patch quelques jours.
+   Mets `config.json → niveau.periodeStats` à `"3d"` (stats sur 3 jours, déjà sur le nouveau patch),
+   puis remets `"7d"` environ une semaine après le patch.
+9. **(Facultatif) Remise en forme** : sur ordinateur, `node scripts/format-json.mjs` garde les fichiers lisibles.
+10. **Enregistre** (« Commit changes » sur GitHub). Le site se reconstruit tout seul en quelques minutes ;
    sur l'iPhone, ferme et rouvre l'appli pour charger la nouvelle version.
 
 ## Images et noms français des objets

@@ -10,7 +10,7 @@ import { Ban, GraduationCap, Sparkles, Swords } from "lucide-react";
 import { Card, HeroAvatar, TierBadge } from "@/components/ui";
 import { useData } from "@/lib/client/data";
 import { usePersonal } from "@/lib/client/store";
-import { DEFAULT_RANK, statsContext } from "@/lib/data/views";
+import { DEFAULT_PERIOD, DEFAULT_RANK, statsContext } from "@/lib/data/views";
 import { comboMap } from "@/lib/engine/editorial";
 import { duoCombos, heroesToLearn } from "@/lib/engine/duo";
 import { duoPairs } from "@/lib/engine/rush";
@@ -65,7 +65,7 @@ export function DuoCombos() {
     [me.players],
   );
   const input = useMemo(() => {
-    const ctx = statsContext(model, DEFAULT_RANK, "7d");
+    const ctx = statsContext(model, DEFAULT_RANK, DEFAULT_PERIOD);
     const records = Object.fromEntries(duoPairs(me.matches).map((p) => [`${p.moi}+${p.elle}`, { games: p.games, wins: p.wins }]));
     return {
       heroes: model.heroes,

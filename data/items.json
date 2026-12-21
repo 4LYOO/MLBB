@@ -1,11 +1,11 @@
 {
   "meta": {
-    "patch": "2.2.23",
-    "saison": "Season 42",
-    "dateMaj": "2026-12-10",
+    "patch": "2.2.38",
+    "saison": "Season 43",
+    "dateMaj": "2026-12-21",
     "sources": [
-      "mlbb.io (liste des 89 objets, sorts, emblèmes et talents), relevé du 10/12/2026",
-      "MLBBHub – patch notes 2.2.23",
+      "mlbb.io (liste des 89 objets, sorts, emblèmes et talents), relevé du 21/12/2026",
+      "MLBBHub – patch notes 2.2.38 (16/12/2026) et 2.2.23",
       "Connaissance éditoriale MLBB Companion (à vérifier)"
     ],
     "note": "Noms, catégories et usages seulement : prix et stats des objets viennent de la synchro automatique.",
@@ -470,7 +470,7 @@
       "slug": "retribution",
       "nom": "Retribution",
       "nomFr": "Châtiment",
-      "usage": "Obligatoire en jungle : sécurise monstres, Tortue et Seigneur.",
+      "usage": "Obligatoire en jungle : sécurise monstres, Tortue et Seigneur. Depuis 2.2.38 : 1 000 dégâts (+200 par minute de partie) et chaque sbire, kill ou assist donne +2 attaque adaptative (ou +25 PV en tank/support), jusqu'à 40 charges.",
       "roles": ["jungle"],
       "image": "https://mlbb.io/battle_spells/Retribution.png"
     },

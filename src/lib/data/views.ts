@@ -7,7 +7,13 @@ import { PERIODS, RANKS, type Hero, type HeroStat, type Period, type Rank, type 
 /** Rang par défaut : celui de ton niveau (data/config.json → niveau.rangStats, Mythical Glory+). */
 export const DEFAULT_RANK = config.niveau.rangStats as Rank;
 export const parseRank = (v: unknown): Rank => (RANKS.includes(v as Rank) ? (v as Rank) : DEFAULT_RANK);
-export const parsePeriod = (v: unknown): Period => (PERIODS.includes(v as Period) ? (v as Period) : "7d");
+/**
+ * Période par défaut des stats (data/config.json → niveau.periodeStats).
+ * En début de saison, mets "3d" : chez mlbb.io, les périodes longues restent
+ * figées sur l'ancien patch pendant quelques jours. Repasse à "7d" ensuite.
+ */
+export const DEFAULT_PERIOD: Period = PERIODS.includes(config.niveau.periodeStats as Period) ? (config.niveau.periodeStats as Period) : "7d";
+export const parsePeriod = (v: unknown): Period => (PERIODS.includes(v as Period) ? (v as Period) : DEFAULT_PERIOD);
 
 export interface StatsContext {
   heroes: Hero[];

@@ -1,13 +1,14 @@
 {
   "meta": {
-    "patch": "2.2.23",
-    "dateMaj": "2026-12-10",
+    "patch": "2.2.38",
+    "dateMaj": "2026-12-21",
     "sources": ["Réglages MLBB Companion"]
   },
   "niveau": {
-    "_explication": "Niveau de jeu ciblé. rangStats = rang des statistiques utilisé par défaut (draft, méta, fiches héros). Chez mlbb.io, « Mythical Glory+ » inclut Mythical Immortal : c'est le plus proche disponible.",
+    "_explication": "Niveau de jeu ciblé. rangStats = rang des statistiques utilisé par défaut (draft, méta, fiches héros). Chez mlbb.io, « Mythical Glory+ » inclut Mythical Immortal : c'est le plus proche disponible. periodeStats = période par défaut (1d, 3d, 7d, 15d, 30d) : \"3d\" en début de saison (chez mlbb.io les périodes longues restent sur l'ancien patch quelques jours), \"7d\" ensuite.",
     "nom": "Mythique Immortel",
-    "rangStats": "mythical_glory"
+    "rangStats": "mythical_glory",
+    "periodeStats": "3d"
   },
   "badge": {"joursAvantAvertissement": 21},
   "draft": {

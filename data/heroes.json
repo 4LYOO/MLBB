@@ -1,119 +1,118 @@
 {
   "meta": {
-    "patch": "2.2.23",
-    "saison": "non précisée (à vérifier en jeu)",
-    "dateMaj": "2026-12-10",
+    "patch": "2.2.38",
+    "saison": "Saison 43 « Whimsical Tour » (depuis le 16/12/2026)",
+    "dateMaj": "2026-12-21",
     "sources": [
-      "MLBBHub – patch notes 2.2.23 (serveur original, 11/11/2026), lues le 10/12/2026",
-      "mlbb.io (liste des héros, statistiques Mythical Glory+), relevé du 10/12/2026",
+      "MLBBHub – patch notes 2.2.38 (serveur original, 16/12/2026), lues le 21/12/2026",
+      "mlbb.io (liste des héros, statistiques Mythical Glory+), relevé du 21/12/2026",
       "Connaissance éditoriale MLBB Companion (à vérifier)"
     ],
     "note": "Profils 0–3 et étiquettes : estimations éditoriales utilisées par le draft. Les stats chiffrées (win/pick/ban rate) viennent de la synchro automatique, pas de ce fichier.",
-    "images": "Portraits des héros : CDN officiel du site Mobile Legends (adresses relevées à la main via la liste mlbb.io, mises à jour le 10/12/2026). Les images ne sont pas copiées dans le dépôt : l'iPhone les charge directement."
+    "images": "Portraits des héros : CDN officiel du site Mobile Legends (adresses relevées à la main via la liste mlbb.io, mises à jour le 21/12/2026). Les images ne sont pas copiées dans le dépôt : l'iPhone les charge directement."
   },
   "metaParRole": {
-    "_explication": "Héros méta par lane, affichés dans le coaching : 5 meilleurs tiers calculés sur les stats synchronisées (mlbb.io, Mythical Glory+, 7 jours, données du 09/12/2026). À revoir à chaque patch (voir MISE-A-JOUR.md).",
-    "source": "mlbb.io · Mythical Glory+ · 7 jours · 09/12/2026",
+    "_explication": "Héros méta par lane, affichés dans le coaching : 5 meilleurs tiers calculés sur les stats synchronisées (mlbb.io, Mythical Glory+, 3 jours, données du 20/12/2026 — 3 jours car les périodes plus longues de mlbb.io étaient encore sur l'ancien patch). À revoir à chaque patch (voir MISE-A-JOUR.md).",
+    "source": "mlbb.io · Mythical Glory+ · 3 jours · 20/12/2026 (patch 2.2.38)",
     "aVerifier": true,
-    "exp": ["masha", "argus", "sun", "freya", "aulus"],
-    "jungle": ["sun", "saber", "freya", "aulus", "fredrinn"],
-    "mid": ["valir", "xavier", "lunox", "gord", "eudora"],
-    "roam": ["marcel", "khufra", "floryn", "minotaur", "diggie"],
-    "gold": ["bruno", "obsidia", "irithel", "hanabi", "melissa"]
+    "exp": ["uranus", "arlott", "argus", "chou", "freya"],
+    "jungle": ["fanny", "fredrinn", "freya", "natalia", "helcurt"],
+    "mid": ["odette", "valentina", "xavier", "nana", "lunox"],
+    "roam": ["kalea", "chip", "johnson", "chou", "atlas"],
+    "gold": ["melissa", "lesley", "granger", "bruno", "popol-and-kupa"]
   },
   "changements": {
     "_explication": "Écran « Nouveautés du patch ». Recopie ici les changements des patch notes officielles (un objet par changement). type = buff, nerf, ajustement, nouveau ou objet. hero = slug du héros (facultatif). Exemple : {\"type\": \"buff\", \"hero\": \"layla\", \"texte\": \"Dégâts de la 2e compétence augmentés\"}",
-    "patch": "2.2.23",
-    "date": "2026-11-11",
-    "source": "MLBBHub – patch notes 2.2.23 (serveur original, 11/11/2026), lues le 10/12/2026",
+    "patch": "2.2.38",
+    "date": "2026-12-16",
+    "source": "MLBBHub – patch notes 2.2.38 (serveur original, 16/12/2026), lues le 21/12/2026",
     "aVerifier": true,
     "liste": [
-      {
-        "type": "ajustement",
-        "hero": "popol-and-kupa",
-        "texte": "Refonte : Kupa évolue avec le niveau de Popol, Popol peut monter sur Kupa pour se déplacer ; nouveau passif « We Are Friends »."
-      },
-      {
-        "type": "buff",
-        "hero": "xavier",
-        "texte": "Dégâts de Mystic Field fortement augmentés (440-690, +65 % à +130 % de la puissance magique) et appliqués à l'activation ; +60 % de vitesse avec le passif ; temps de récupération d'animation des compétences 1 et 2 réduit de moitié."
-      },
+      {"type": "nouveau", "hero": "dori", "texte": "Nouvelle héroïne : mage mid orientée poke et contrôle (profil estimé, à vérifier en jeu)."},
+      {"type": "buff", "hero": "ruby", "texte": "Faux et ultime plus forts en fin de partie ; recharge de l'ultime 36-24 s (au lieu de 40-30 s)."},
+      {"type": "buff", "hero": "argus", "texte": "Compétence 2 : 130-280 (au lieu de 120-180) ; ultime niveau 3 à 700 (au lieu de 600)."},
+      {"type": "buff", "hero": "uranus", "texte": "Compétence 1 : ratio magique 60 % (au lieu de 30 %) ; régénération de l'ultime 200/350/600."},
+      {"type": "buff", "hero": "lukas", "texte": "Compétence 1 (Pulverize) plus forte en début de partie : 500-800 (au lieu de 400-800)."},
+      {"type": "buff", "hero": "aldous", "texte": "Compétence 1 : 200-550 (au lieu de 200-450)."},
       {
         "type": "buff",
-        "hero": "lunox",
-        "texte": "Passif plus fort en fin de partie ; dégâts en % de la compétence 2 augmentés (3,5-5 %) ; ultime : moins de dégâts de base mais meilleur ratio (+135 % de la puissance magique) ; dash plus rapide."
+        "hero": "x-borg",
+        "texte": "Compétence 1 plus forte en base (60-185) mais ratio réduit ; dégâts bruts de l'ultime niveau 3 à 800."
       },
+      {"type": "buff", "hero": "silvanna", "texte": "Compétence 2 : 150-300 ; ultime niveau 3 à 700."},
+      {"type": "buff", "hero": "yu-zhong", "texte": "Compétence 1 : 200-440 ; PV max de l'ultime niveau 3 à 2 250."},
       {
         "type": "buff",
-        "hero": "freya",
-        "texte": "Plus forte hors de l'ultime : attaques renforcées pendant l'ultime à 100-200 (+70 % de l'attaque physique) et +30 de vitesse, mais ultime plus long à recharger (60-44 s) et sans soin sur attaque."
+        "hero": "phoveus",
+        "texte": "Passif plus fort (jusqu'à 8 % des PV max, bouclier jusqu'à 16 %) ; compétence 1 et ultime ajustés."
       },
+      {"type": "buff", "hero": "edith", "texte": "Compétence 1 : 210-515 ; attaques de l'ultime 130-210 ; bouclier de l'ultime niveau 3 à 750."},
+      {"type": "buff", "hero": "arlott", "texte": "Compétence 2 : 135-310 ; ultime 325-725 avec ratio 100 % (au lieu de 80 %)."},
+      {"type": "buff", "hero": "sora", "texte": "Dégâts des compétences 1 et ultime augmentés en fin de partie."},
+      {"type": "buff", "hero": "alice", "texte": "Compétence 2 : 300-650 ; ultime 475/650/950 mais part en % des PV réduite (15 %)."},
       {
         "type": "buff",
-        "hero": "aldous",
-        "texte": "Compétence 2 : recharge 8 s à tous les niveaux (au lieu de 12-9,5 s) et réduction des dégâts 30-55 % (au lieu de 30 %)."
+        "hero": "zilong",
+        "texte": "Passif qui monte avec le niveau ; compétence 2 : 250-550 (+80 % attaque phys.) ; vitesse d'attaque de l'ultime jusqu'à 75 %."
       },
+      {"type": "buff", "hero": "chou", "texte": "Compétence 1 : 165-340 ; ultime basé sur l'attaque physique totale (+160 %/+200 %)."},
+      {"type": "buff", "hero": "lapu-lapu", "texte": "Compétences 1 (normale et renforcée) et ultime plus forts en fin de partie."},
+      {"type": "buff", "hero": "jawhead", "texte": "Compétence 1 : ratio 50 % (au lieu de 30 %) ; ultime niveau 3 à 700."},
+      {"type": "buff", "hero": "thamuz", "texte": "Passif et ultime plus forts (PV max de l'ultime jusqu'à 1 600)."},
+      {"type": "buff", "hero": "minsitthar", "texte": "Passif qui monte avec le niveau ; compétence 2 : 100-250."},
+      {"type": "buff", "hero": "guinevere", "texte": "Compétence 1 : 280-605 ; ultime jusqu'à 1 760 au niveau 3."},
+      {"type": "buff", "hero": "esmeralda", "texte": "Compétence 2 plus forte en fin de partie ; ultime niveau 3 à 750."},
+      {"type": "buff", "hero": "terizla", "texte": "Compétence 2 et ultime plus forts au niveau max."},
+      {"type": "buff", "hero": "benedetta", "texte": "Ombre de la compétence 1 : 200-500 ; ultime jusqu'à 2 405."},
       {
         "type": "buff",
-        "hero": "kaja",
-        "texte": "Ultime retravaillé : les ennemis ont plus de temps pour sortir de la zone mais l'immunité aux contrôles ne l'évite plus ; vol plus long et plus mobile."
+        "hero": "lancelot",
+        "texte": "Recharges réduites (compétence 1 : 10-8 s, ultime : 27-21 s) ; compétence 2 : 220-420 ; le passif n'augmente plus que les dégâts des compétences et attaques."
       },
       {
         "type": "buff",
         "hero": "melissa",
-        "texte": "Retour partiel du dernier nerf : transfert de dégâts de la compétence 2 à 50-60 % (au lieu de 52 %)."
+        "texte": "Recharges des compétences 1 (4-2,5 s) et 2 (7,5-6 s) réduites ; le bonus réservé au Mythical Honor s'applique maintenant à tous les rangs."
       },
-      {
-        "type": "nerf",
-        "hero": "gloo",
-        "texte": "Immobilisation de la compétence 1 réduite (0,8 → 0,6 s), dégâts d'explosion réduits, transfert de dégâts de la compétence 3 à 60 % (au lieu de 80 %)."
-      },
+      {"type": "buff", "hero": "wanwan", "texte": "Bonus de dégâts sur les faiblesses : 63 + 7 par niveau (au lieu de 67 + 3)."},
+      {"type": "buff", "hero": "natan", "texte": "Bonus de vitesse d'attaque et de déplacement par charge : montent avec le niveau."},
       {
         "type": "nerf",
         "hero": "masha",
-        "texte": "Ralentissement déplacé sur la compétence 2 (trajectoire plus étroite) ; dégâts des compétences 1 et 2, bonus de dégâts et soin du passif réduits."
+        "texte": "Ultime : étourdissement 0,5 s (au lieu de 1 s) et ratio basé sur l'attaque ; ralentissement de la compétence 2 réduit à 30 % ; plus de « Feral » sur les sbires."
       },
       {
         "type": "nerf",
-        "hero": "atlas",
-        "texte": "Passif Frigid Breath : durée 5 → 4 s, gel toutes les 4 s (au lieu de 2,5 s) ; un peu plus de défenses pendant l'effet en compensation."
+        "hero": "barats",
+        "texte": "Détonation de la compétence 1 à 150 % (au lieu de 180 %) ; ultime légèrement plus fort au niveau 3."
+      },
+      {"type": "nerf", "hero": "paquito", "texte": "Ratios de Jab réduits ; recharge de l'ultime 18-12 s (au lieu de 15-12 s)."},
+      {"type": "nerf", "hero": "cici", "texte": "Petits ajustements de la compétence 1 et de l'ultime (moins fort en milieu de partie)."},
+      {"type": "nerf", "hero": "nolan", "texte": "Passif : 210 (+125 %) au lieu de 240 (+140 %) ; compétence 1 : 230-430."},
+      {"type": "nerf", "hero": "obsidia", "texte": "Attaque physique de base 112 (au lieu de 120) ; compétence 1 : 275-450 (+70 %)."},
+      {"type": "nerf", "hero": "kalea", "texte": "3e attaque renforcée et régénération du passif réduites ; compétence 1 : 150-400."},
+      {"type": "ajustement", "hero": "freya", "texte": "Compétence 2 : 130-305 ; attaques de l'ultime 100/150/240 (+60 %)."},
+      {"type": "ajustement", "hero": "dyrroth", "texte": "Attaque circulaire renforcée et compétence 1 revues ; soin 5-12 %."},
+      {"type": "ajustement", "hero": "sun", "texte": "Compétences 1 et 2 : 280-580 ; les clones subissent 180 % de dégâts (au lieu de 150 %)."},
+      {"type": "ajustement", "hero": "fredrinn", "texte": "Rôle principal changé : Tank/Combattant (au lieu de Combattant/Tank)."},
+      {"type": "ajustement", "hero": "khufra", "texte": "L'attaque renforcée est consommée dès l'utilisation."},
+      {"type": "ajustement", "hero": "angela", "texte": "Portrait masqué sur la minicarte quand elle est attachée à un allié."},
+      {"type": "ajustement", "hero": "ixia", "texte": "Mythical Honor : recharge de la compétence 2 9-7 s (au lieu de 11-9 s)."},
+      {
+        "type": "ajustement",
+        "texte": "Châtiment (Retribution) : 1 000 dégâts (+200 par minute) ; bénédiction = +2 attaque adaptative (ou +25 PV pour tank/support) par sbire, kill ou assist, jusqu'à 40 charges ; plus de bonus +60 % après 5 min."
+      },
+      {"type": "ajustement", "texte": "Jungle ennemie : +20 % de dégâts subis pendant les 5 premières minutes (au lieu de 2)."},
+      {"type": "ajustement", "texte": "Tortue : bouclier en attaque adaptative ; Tortue de soin : 1 500 dégâts bruts aux tourelles par compagnon."},
+      {
+        "type": "ajustement",
+        "texte": "Tourelles : plus de PV bonus pour les tourelles intérieures et de base, mais forte défense hybride qui diminue jusqu'à ~20 min."
       },
       {
         "type": "ajustement",
-        "hero": "lukas",
-        "texte": "Plus résistant (PV de base 2620, défense physique 23) ; compétence 1 : dégâts de base 400-800 mais ratio réduit (+60 %), soin porté à 8 % des PV max."
+        "texte": "Lane EXP : plus d'XP du sbire de siège entre 2 et 5 min ; réapparition légèrement plus rapide avant 18 min ; primes revues pour moins effacer les petites avances en or."
       },
-      {
-        "type": "ajustement",
-        "hero": "karrie",
-        "texte": "Compétence 1 : bonus d'attaque réduit (90 → 20 %, entretenu 20 → 10 %) ; la compétence 2 détecte les héros pendant le dash ; +30 % de vitesse pendant l'ultime."
-      },
-      {
-        "type": "ajustement",
-        "hero": "kagura",
-        "texte": "Indicateur visuel de la distance maximale entre Kagura et son ombrelle amélioré (pas de changement chiffré)."
-      },
-      {"type": "ajustement", "hero": "uranus", "texte": "Les dégâts de zone des attaques de base deviennent des dégâts magiques."},
-      {
-        "type": "objet",
-        "texte": "Épaulière du châtiment (Chastise Pauldron) : réduction de la vitesse d'attaque de l'attaquant portée de 75 à 80 % (nerf)."
-      },
-      {"type": "objet", "texte": "Cuirasse antique (Antique Cuirass) : réduction des dégâts physiques de Deter portée de 6 à 8 % (buff)."},
-      {
-        "type": "ajustement",
-        "texte": "Talent Onde de choc (Concussive Blast) : 100 (+8 % des PV totaux au lieu de 7 %), mais 50 % de dégâts en moins sur les sbires."
-      },
-      {"type": "ajustement", "texte": "Sort Sprint : recharge réduite de 100 à 75 s."},
-      {
-        "type": "ajustement",
-        "texte": "Tortue : l'or et l'XP rapportés par la Tortue adverse sont nettement augmentés et partagés entre les alliés proches (chiffres non précisés)."
-      },
-      {
-        "type": "ajustement",
-        "texte": "Tourelle dorée : +2000 PV de base (au lieu de +1000) ; or d'équipe des tourelles extérieures 90 (au lieu de 100) et intérieures 120 (au lieu de 140)."
-      },
-      {"type": "ajustement", "texte": "Mythical Honor : les sbires de siège de la Gold Lane rapportent 60 % d'or en plus (au lieu de 40 %)."},
-      {"type": "nouveau", "texte": "Nouveau héros dans la liste mlbb.io : Hirara (assassin, jungle). Profil de draft estimé, à vérifier."}
+      {"type": "ajustement", "texte": "Classé : saison 43 « Whimsical Tour » depuis le 16/12 ; « Needed Lane » remplacée par « Bounty Lane »."}
     ]
   },
   "heroes": [
@@ -129,7 +128,7 @@
       "tags": ["invis", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b3a7602fe7ffd1e54bf8ea79ceadfa72.png"
     },
     {
       "slug": "akai",
@@ -143,7 +142,7 @@
       "tags": ["aoecc", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28f223447f0174336ff0922d364d81d3.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28f223447f0174336ff0922d364d81d3.png"
     },
     {
       "slug": "aldous",
@@ -157,7 +156,7 @@
       "tags": ["global", "burst", "latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0eb32187d08f14779585a8be53b83f01.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0eb32187d08f14779585a8be53b83f01.png"
     },
     {
       "slug": "alice",
@@ -171,7 +170,7 @@
       "tags": ["selfheal", "antitank"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_18300163a5a912a84adb52b8d59b4618.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_18300163a5a912a84adb52b8d59b4618.png"
     },
     {
       "slug": "alpha",
@@ -185,7 +184,7 @@
       "tags": ["engage", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_86c9f91f530727db6498f920d19180d1.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_86c9f91f530727db6498f920d19180d1.png"
     },
     {
       "slug": "alucard",
@@ -199,7 +198,7 @@
       "tags": ["selfheal", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0f51b6906e08897aa02330d65b0deeac.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0f51b6906e08897aa02330d65b0deeac.png"
     },
     {
       "slug": "angela",
@@ -213,7 +212,7 @@
       "tags": ["heal", "shield", "protect"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c7e0183956b2c2fd6d3fa0b18fe46917.png"
     },
     {
       "slug": "argus",
@@ -227,7 +226,7 @@
       "tags": ["immune", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_0bd96658e5b8ec578226ea1622bd7231.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_0bd96658e5b8ec578226ea1622bd7231.png"
     },
     {
       "slug": "arlott",
@@ -241,7 +240,7 @@
       "tags": ["dash", "lockdown", "selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f666faa5ec6be5353f10dcd1d8997a42.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f666faa5ec6be5353f10dcd1d8997a42.png"
     },
     {
       "slug": "atlas",
@@ -255,7 +254,7 @@
       "tags": ["aoecc", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d974ac796678180ff8724b88e192898b.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d974ac796678180ff8724b88e192898b.png"
     },
     {
       "slug": "aulus",
@@ -269,7 +268,7 @@
       "tags": ["latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1366d775809e52ee6526b5b58d93cdff.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1366d775809e52ee6526b5b58d93cdff.png"
     },
     {
       "slug": "aurora",
@@ -283,7 +282,7 @@
       "tags": ["aoecc", "lockdown", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f9b2be0150361018bb98f941b9667c42.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f9b2be0150361018bb98f941b9667c42.png"
     },
     {
       "slug": "badang",
@@ -297,7 +296,7 @@
       "tags": ["lockdown", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a81815e34246147b672d48209089da9c.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a81815e34246147b672d48209089da9c.png"
     },
     {
       "slug": "balmond",
@@ -311,7 +310,7 @@
       "tags": ["selfheal", "earlygame"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df9a6990b1946d045e4d3a46c90725cf.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df9a6990b1946d045e4d3a46c90725cf.png"
     },
     {
       "slug": "bane",
@@ -325,7 +324,7 @@
       "tags": ["poke", "splitpush"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_7e4e74bb161da0f477cc0d1819fa39e6.png"
     },
     {
       "slug": "barats",
@@ -339,7 +338,7 @@
       "tags": ["selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6495be044c2d28106e200f6918391d54.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6495be044c2d28106e200f6918391d54.png"
     },
     {
       "slug": "baxia",
@@ -353,7 +352,7 @@
       "tags": ["antiheal", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_80e408203869ca99302af195ac4f756c.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_80e408203869ca99302af195ac4f756c.png"
     },
     {
       "slug": "beatrix",
@@ -367,7 +366,7 @@
       "tags": ["burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4687eca874feec9017b448a0b9110d65.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4687eca874feec9017b448a0b9110d65.png"
     },
     {
       "slug": "belerick",
@@ -381,7 +380,7 @@
       "tags": ["taunt", "antidive"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5f2a9eca0bafd4ed8dc39a93c771b3af.png"
     },
     {
       "slug": "benedetta",
@@ -395,7 +394,7 @@
       "tags": ["immune", "dash", "splitpush"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b4a5e537894bdc00787e80e4d3ada5dd.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b4a5e537894bdc00787e80e4d3ada5dd.png"
     },
     {
       "slug": "brody",
@@ -409,7 +408,7 @@
       "tags": ["burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cbb309b63cdf838fce79bd9cb95d4ed7.png"
     },
     {
       "slug": "bruno",
@@ -423,7 +422,7 @@
       "tags": ["burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a733ac5b7d1f97093e82940af6f5008.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a733ac5b7d1f97093e82940af6f5008.png"
     },
     {
       "slug": "carmilla",
@@ -437,7 +436,7 @@
       "tags": ["aoecc", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6fb8f120dafdcbc1b5da2a2667016ad5.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6fb8f120dafdcbc1b5da2a2667016ad5.png"
     },
     {
       "slug": "cecilion",
@@ -451,7 +450,7 @@
       "tags": ["poke", "latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_045399c265021d47da6512e6de20b64f.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_045399c265021d47da6512e6de20b64f.png"
     },
     {
       "slug": "change",
@@ -465,7 +464,7 @@
       "tags": ["poke", "shield"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_46cfe9c30e8a14f85b4d022496aca274.png"
     },
     {
       "slug": "chip",
@@ -479,7 +478,7 @@
       "tags": ["global", "protect"],
       "confiance": "medium",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_79224d297f14377ad2eda8543432330d.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_79224d297f14377ad2eda8543432330d.png"
     },
     {
       "slug": "chou",
@@ -493,7 +492,7 @@
       "tags": ["lockdown", "dash", "immune", "pick"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_158209b180032c4564b8f3bde8c48888.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_158209b180032c4564b8f3bde8c48888.png"
     },
     {
       "slug": "cici",
@@ -507,7 +506,7 @@
       "tags": ["selfheal", "dash"],
       "confiance": "medium",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_60e3e11da30f404c77fff9e22d3bdc72.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_60e3e11da30f404c77fff9e22d3bdc72.png"
     },
     {
       "slug": "claude",
@@ -521,7 +520,7 @@
       "tags": ["dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e1097b9d3e1d5e9f14600d32e8b18acd.png"
     },
     {
       "slug": "clint",
@@ -535,7 +534,7 @@
       "tags": ["burst", "earlygame"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fd120c3e9261a233442ee88a1d7c9f58.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fd120c3e9261a233442ee88a1d7c9f58.png"
     },
     {
       "slug": "cyclops",
@@ -549,7 +548,7 @@
       "tags": ["lockdown", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6b62c64ce43e682ee7660652d5b057e4.png"
     },
     {
       "slug": "diggie",
@@ -563,7 +562,7 @@
       "tags": ["protect"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b1bdf46136cb8a7903dae6d58e8349cb.png"
     },
     {
       "slug": "dyrroth",
@@ -577,7 +576,7 @@
       "tags": ["burst", "antitank", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8ec13b59871b2862d773beac2d69fa3e.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8ec13b59871b2862d773beac2d69fa3e.png"
     },
     {
       "slug": "edith",
@@ -591,7 +590,7 @@
       "tags": ["aoecc", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_daab57918de01a6d5bb2ed6f45808a7e.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_daab57918de01a6d5bb2ed6f45808a7e.png"
     },
     {
       "slug": "esmeralda",
@@ -605,7 +604,7 @@
       "tags": ["shield", "selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4661a64a2c6b724e7b67032fcbface27.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4661a64a2c6b724e7b67032fcbface27.png"
     },
     {
       "slug": "estes",
@@ -619,7 +618,7 @@
       "tags": ["heal", "protect"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ff4de3b0aabd1d2f6e184db1c831f6a9.png"
     },
     {
       "slug": "eudora",
@@ -633,7 +632,7 @@
       "tags": ["lockdown", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_87b2a655b254c136dce8976e21935a80.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_87b2a655b254c136dce8976e21935a80.png"
     },
     {
       "slug": "fanny",
@@ -647,7 +646,7 @@
       "tags": ["dash", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3391df36d6dcc54dd1c417098e15ec59.png"
     },
     {
       "slug": "faramis",
@@ -661,7 +660,7 @@
       "tags": ["poke", "protect"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_04e575d648d7f7ac1174f4369595c3a2.png"
     },
     {
       "slug": "floryn",
@@ -675,7 +674,7 @@
       "tags": ["heal", "global"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5a57b91e4914cf071a3849e352e530a5.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5a57b91e4914cf071a3849e352e530a5.png"
     },
     {
       "slug": "franco",
@@ -689,7 +688,7 @@
       "tags": ["lockdown", "pick", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9bed3c0095335606e0ce616c6e5a8553.png"
     },
     {
       "slug": "fredrinn",
@@ -703,7 +702,7 @@
       "tags": ["taunt", "selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dea170bfd5f26c41fb04e5edf72afedb.png"
     },
     {
       "slug": "freya",
@@ -717,7 +716,7 @@
       "tags": ["dash", "shield"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b9c34c88762ca8e66ccd4d84071bf0bc.png"
     },
     {
       "slug": "gatotkaca",
@@ -731,7 +730,7 @@
       "tags": ["aoecc", "engage", "taunt"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_96f9dbbc096e0f0a28f9b9e587d06a9c.png"
     },
     {
       "slug": "gloo",
@@ -745,7 +744,7 @@
       "tags": ["engage", "selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c472fe0233e5ef84a3ac9ba4a229d09f.png"
     },
     {
       "slug": "gord",
@@ -759,7 +758,7 @@
       "tags": ["poke"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9513f5e10ec33f76747732eaf2082259.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9513f5e10ec33f76747732eaf2082259.png"
     },
     {
       "slug": "granger",
@@ -773,7 +772,7 @@
       "tags": ["burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a7729262d5b4abdc34ae5181e964c235.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a7729262d5b4abdc34ae5181e964c235.png"
     },
     {
       "slug": "grock",
@@ -787,7 +786,7 @@
       "tags": ["engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f8b8c8964d3202b7b762947ac96f1ed3.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f8b8c8964d3202b7b762947ac96f1ed3.png"
     },
     {
       "slug": "guinevere",
@@ -801,7 +800,7 @@
       "tags": ["aoecc", "burst", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_901bdd5d4432a2c0290dfc71df615a5a.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_901bdd5d4432a2c0290dfc71df615a5a.png"
     },
     {
       "slug": "gusion",
@@ -815,7 +814,7 @@
       "tags": ["dash", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c6cd232de60da5372a7101a203e56554.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c6cd232de60da5372a7101a203e56554.png"
     },
     {
       "slug": "hanabi",
@@ -829,7 +828,7 @@
       "tags": ["shield", "latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8a9c1966feb34e85d7bdcc1ed01ffb5d.png"
     },
     {
       "slug": "hanzo",
@@ -843,7 +842,7 @@
       "tags": ["latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d2d28d2fcb060726fa27553920ca1a33.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d2d28d2fcb060726fa27553920ca1a33.png"
     },
     {
       "slug": "harith",
@@ -857,7 +856,7 @@
       "tags": ["dash", "shield", "latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d228a823b477fdf6c458c829c2e62bcf.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d228a823b477fdf6c458c829c2e62bcf.png"
     },
     {
       "slug": "harley",
@@ -871,7 +870,7 @@
       "tags": ["burst", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3aa6964c07a70f9b125da447f320e1ac.png"
     },
     {
       "slug": "hayabusa",
@@ -885,7 +884,7 @@
       "tags": ["immune", "dash", "splitpush", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9cc074562291a02644a0ddae28eeaa42.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9cc074562291a02644a0ddae28eeaa42.png"
     },
     {
       "slug": "helcurt",
@@ -899,7 +898,7 @@
       "tags": ["silence", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6abf0c552b59b8ca4cbc1af3662ef176.png"
     },
     {
       "slug": "hilda",
@@ -913,7 +912,7 @@
       "tags": ["selfheal", "earlygame"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_acd700708dc515f5c63a08f8835a9941.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_acd700708dc515f5c63a08f8835a9941.png"
     },
     {
       "slug": "hylos",
@@ -927,7 +926,7 @@
       "tags": ["lockdown", "selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_195ad9af866afaab415ae23a6be13b45.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_195ad9af866afaab415ae23a6be13b45.png"
     },
     {
       "slug": "irithel",
@@ -941,7 +940,7 @@
       "tags": [],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a65d1e2ced64fbfdfcefdcfba719b3fd.png"
     },
     {
       "slug": "ixia",
@@ -955,7 +954,7 @@
       "tags": ["selfheal", "latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f070d82521ecd2e14d4ef3f25880830a.png"
     },
     {
       "slug": "jawhead",
@@ -969,7 +968,7 @@
       "tags": ["lockdown", "pick", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bd87c30b6c7de6ae3b5aa56162c48c8b.png"
     },
     {
       "slug": "johnson",
@@ -983,7 +982,7 @@
       "tags": ["global", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_85ff988c6660b4d04f8dd3d40df988bb.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85ff988c6660b4d04f8dd3d40df988bb.png"
     },
     {
       "slug": "joy",
@@ -997,7 +996,7 @@
       "tags": ["immune", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d3a3a55c22000ae78732fed8cba2efef.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d3a3a55c22000ae78732fed8cba2efef.png"
     },
     {
       "slug": "julian",
@@ -1011,7 +1010,7 @@
       "tags": ["burst", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5511ddc0ad2789b525f32ef572b017eb.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5511ddc0ad2789b525f32ef572b017eb.png"
     },
     {
       "slug": "kadita",
@@ -1025,7 +1024,7 @@
       "tags": ["aoecc", "immune"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_99c0a77d0e01b06ad3f4351f8ef2869c.png"
     },
     {
       "slug": "kagura",
@@ -1039,7 +1038,7 @@
       "tags": ["burst", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da424b020b8ac8235d64a1b8a09aa749.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da424b020b8ac8235d64a1b8a09aa749.png"
     },
     {
       "slug": "kaja",
@@ -1053,7 +1052,7 @@
       "tags": ["lockdown", "pick"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d558bb881e18a070eaeda1e1fdc248a8.png"
     },
     {
       "slug": "kalea",
@@ -1067,7 +1066,7 @@
       "tags": ["heal"],
       "confiance": "low",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4f3d4649e301c76daf20bd8811f3095c.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4f3d4649e301c76daf20bd8811f3095c.png"
     },
     {
       "slug": "karina",
@@ -1081,7 +1080,7 @@
       "tags": ["burst", "execute", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f49394186dc0e55d545da8377be83280.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f49394186dc0e55d545da8377be83280.png"
     },
     {
       "slug": "karrie",
@@ -1095,7 +1094,7 @@
       "tags": ["antitank"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_294576f2bd0dcbcc9041031969d0eb09.png"
     },
     {
       "slug": "khaleed",
@@ -1109,7 +1108,7 @@
       "tags": ["aoecc", "selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_540a6a9d343842674ce002082366ec9d.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_540a6a9d343842674ce002082366ec9d.png"
     },
     {
       "slug": "khufra",
@@ -1123,7 +1122,7 @@
       "tags": ["antidash", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2fe99f4001211d18b3d2b95d0d3dc395.png"
     },
     {
       "slug": "kimmy",
@@ -1137,7 +1136,7 @@
       "tags": ["poke"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_61295dfefd369004e5e4a7f4fc86647b.png"
     },
     {
       "slug": "lancelot",
@@ -1151,7 +1150,7 @@
       "tags": ["immune", "dash", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_dc4b821e49b904715172136017798da3.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_dc4b821e49b904715172136017798da3.png"
     },
     {
       "slug": "lapu-lapu",
@@ -1165,7 +1164,7 @@
       "tags": ["aoecc", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_28036c4584c914c5aad4d2feeafb2452.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_28036c4584c914c5aad4d2feeafb2452.png"
     },
     {
       "slug": "layla",
@@ -1179,7 +1178,7 @@
       "tags": ["poke", "latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b2b38e9406ea0de0b866db7674feea0f.png"
     },
     {
       "slug": "leomord",
@@ -1193,7 +1192,7 @@
       "tags": ["dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_554cdf13a7587fe08c5deed60132c61c.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_554cdf13a7587fe08c5deed60132c61c.png"
     },
     {
       "slug": "lesley",
@@ -1207,7 +1206,7 @@
       "tags": ["poke", "execute", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_08770893183018333f54a98e63c41ee3.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_08770893183018333f54a98e63c41ee3.png"
     },
     {
       "slug": "ling",
@@ -1221,7 +1220,7 @@
       "tags": ["immune", "dash", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_017bade52b9fc94bbc12615de6d75c08.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_017bade52b9fc94bbc12615de6d75c08.png"
     },
     {
       "slug": "lolita",
@@ -1235,7 +1234,7 @@
       "tags": ["aoecc", "shield", "protect"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_474cea36a4bfdc7bf7d94530853a99b2.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_474cea36a4bfdc7bf7d94530853a99b2.png"
     },
     {
       "slug": "lukas",
@@ -1249,7 +1248,7 @@
       "tags": [],
       "confiance": "low",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_63040edd0cf15b815fcbbb8b2d08d7f7.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_63040edd0cf15b815fcbbb8b2d08d7f7.png"
     },
     {
       "slug": "lunox",
@@ -1263,7 +1262,7 @@
       "tags": ["antitank", "immune", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_e162688afdcaf3f6498af30badfe31c5.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_e162688afdcaf3f6498af30badfe31c5.png"
     },
     {
       "slug": "luo-yi",
@@ -1277,7 +1276,7 @@
       "tags": ["aoecc", "global"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_26e03fd72532d11c7b32911b95b8d559.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_26e03fd72532d11c7b32911b95b8d559.png"
     },
     {
       "slug": "lylia",
@@ -1291,7 +1290,7 @@
       "tags": ["poke", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_706573f138055c3df3df94948b4f26bd.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_706573f138055c3df3df94948b4f26bd.png"
     },
     {
       "slug": "martis",
@@ -1305,7 +1304,7 @@
       "tags": ["immune", "dash", "execute"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_cc8124b0eb6ca22d950b000744d69fbf.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_cc8124b0eb6ca22d950b000744d69fbf.png"
     },
     {
       "slug": "masha",
@@ -1319,7 +1318,7 @@
       "tags": ["splitpush", "antitank"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4d79ba6ebb0a0f2bf542917f0b19d056.png"
     },
     {
       "slug": "mathilda",
@@ -1333,7 +1332,7 @@
       "tags": ["shield", "dash", "protect"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24d08ed788a9f5984bcf3b732ddcaf04.png"
     },
     {
       "slug": "melissa",
@@ -1347,7 +1346,7 @@
       "tags": ["antidive"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_1fa7436301fea3f13fbcd4772051d22d.png"
     },
     {
       "slug": "minotaur",
@@ -1361,7 +1360,7 @@
       "tags": ["aoecc", "engage", "heal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_3ecd2c0843df7ec85044dafff6bf4553.png"
     },
     {
       "slug": "minsitthar",
@@ -1375,7 +1374,7 @@
       "tags": ["antidash", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c5d24a1dad6cef21de2698a4ed1d80ce.png"
     },
     {
       "slug": "miya",
@@ -1389,7 +1388,7 @@
       "tags": ["latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da894b37bfb5cadb32307f371f31918a.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da894b37bfb5cadb32307f371f31918a.png"
     },
     {
       "slug": "moskov",
@@ -1403,7 +1402,7 @@
       "tags": ["lockdown"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_a60a866ab6752a7f66766e720da987ea.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_a60a866ab6752a7f66766e720da987ea.png"
     },
     {
       "slug": "nana",
@@ -1417,7 +1416,7 @@
       "tags": ["aoecc", "poke"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1e0d80d87bb614a0c552ef028f85ce.png"
     },
     {
       "slug": "natalia",
@@ -1431,7 +1430,7 @@
       "tags": ["invis", "burst", "silence"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_fbb5065b6ff174d1a20ccf5b7f523514.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_fbb5065b6ff174d1a20ccf5b7f523514.png"
     },
     {
       "slug": "natan",
@@ -1445,7 +1444,7 @@
       "tags": ["latecarry"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_da02742f59013365923b216420bc4082.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_da02742f59013365923b216420bc4082.png"
     },
     {
       "slug": "nolan",
@@ -1459,7 +1458,7 @@
       "tags": ["dash", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9012ee9f73fbb4db4e1953e5fb5172e1.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9012ee9f73fbb4db4e1953e5fb5172e1.png"
     },
     {
       "slug": "novaria",
@@ -1473,7 +1472,7 @@
       "tags": ["poke"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_57eeea6d5bd8d21229de8df79751db9f.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_57eeea6d5bd8d21229de8df79751db9f.png"
     },
     {
       "slug": "odette",
@@ -1487,7 +1486,7 @@
       "tags": ["teamfightult"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9251718a8894546ba04cfa9ca68dedc.png"
     },
     {
       "slug": "paquito",
@@ -1501,7 +1500,7 @@
       "tags": ["burst", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5ab87805b9107b126a3bab64a8a199ad.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5ab87805b9107b126a3bab64a8a199ad.png"
     },
     {
       "slug": "pharsa",
@@ -1515,7 +1514,7 @@
       "tags": ["poke", "teamfightult"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_10151d43910e62f7aa9ce08df481a20f.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_10151d43910e62f7aa9ce08df481a20f.png"
     },
     {
       "slug": "phoveus",
@@ -1529,7 +1528,7 @@
       "tags": ["antidash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_af21c0dd8b5308c27974bff900803a9a.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_af21c0dd8b5308c27974bff900803a9a.png"
     },
     {
       "slug": "popol-and-kupa",
@@ -1543,7 +1542,7 @@
       "tags": [],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_f37281ad588cf152cfafdd662f7edc9b.png"
     },
     {
       "slug": "rafaela",
@@ -1557,7 +1556,7 @@
       "tags": ["heal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_68277dce415742c4a98883151c693a07.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_68277dce415742c4a98883151c693a07.png"
     },
     {
       "slug": "roger",
@@ -1571,7 +1570,7 @@
       "tags": ["burst", "execute"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b40e578f13465b3ae99d0a9baac7ecc9.png"
     },
     {
       "slug": "ruby",
@@ -1585,7 +1584,7 @@
       "tags": ["aoecc", "selfheal", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_4b96c75b136290576d849309722d4d20.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_4b96c75b136290576d849309722d4d20.png"
     },
     {
       "slug": "saber",
@@ -1599,7 +1598,7 @@
       "tags": ["lockdown", "burst", "pick"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_6bbfac806f29d29f17fea9e98d2d2fee.png"
     },
     {
       "slug": "selena",
@@ -1613,7 +1612,7 @@
       "tags": ["pick", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c3f967121519ae40509c5b2fdf52b19d.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c3f967121519ae40509c5b2fdf52b19d.png"
     },
     {
       "slug": "silvanna",
@@ -1627,7 +1626,7 @@
       "tags": ["lockdown", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e7b297af7c6e32a420b897aa4998071.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e7b297af7c6e32a420b897aa4998071.png"
     },
     {
       "slug": "sun",
@@ -1641,7 +1640,7 @@
       "tags": ["splitpush", "selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_117b5cdcc13232157075ce7b7f6177e9.png"
     },
     {
       "slug": "suyou",
@@ -1655,7 +1654,7 @@
       "tags": ["dash", "burst"],
       "confiance": "low",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_5e4ca70172332dde18bb1dc158ccc5c8.png"
     },
     {
       "slug": "terizla",
@@ -1669,7 +1668,7 @@
       "tags": ["aoecc", "selfheal"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_c4bb270c28c7be663f57e993b0d6d3d8.png"
     },
     {
       "slug": "thamuz",
@@ -1683,7 +1682,7 @@
       "tags": ["selfheal", "antitank"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_b5ad55e408b68acf6a86e7ff76f5f569.png"
     },
     {
       "slug": "tigreal",
@@ -1697,7 +1696,7 @@
       "tags": ["aoecc", "engage"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8b30576754be1a4f8bebd09df8d6bec7.png"
     },
     {
       "slug": "uranus",
@@ -1711,7 +1710,7 @@
       "tags": ["selfheal", "splitpush"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2e15a0a506aaecd9b3de40a8cc9f7ec7.png"
     },
     {
       "slug": "vale",
@@ -1725,7 +1724,7 @@
       "tags": ["aoecc", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_2a7a8d1531a1c4f8524880413535348d.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_2a7a8d1531a1c4f8524880413535348d.png"
     },
     {
       "slug": "valentina",
@@ -1739,7 +1738,7 @@
       "tags": ["selfheal", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_24837021ec9d7aaf41b13fa55b6d13c9.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_24837021ec9d7aaf41b13fa55b6d13c9.png"
     },
     {
       "slug": "valir",
@@ -1753,7 +1752,7 @@
       "tags": ["poke", "protect", "antidive"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_bf16690876761b80822df90eb3320d69.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_bf16690876761b80822df90eb3320d69.png"
     },
     {
       "slug": "vexana",
@@ -1767,7 +1766,7 @@
       "tags": ["poke", "burst"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_743edd1702084c4ed247908d698bca77.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_743edd1702084c4ed247908d698bca77.png"
     },
     {
       "slug": "wanwan",
@@ -1781,7 +1780,7 @@
       "tags": ["dash", "immune"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_44bfa1dc44deb8d7620605faaa9ffae7.png"
     },
     {
       "slug": "x-borg",
@@ -1795,7 +1794,7 @@
       "tags": ["antitank"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_efe9c7ed8d8f84f1bb0f88a3e08de5fc.png"
     },
     {
       "slug": "xavier",
@@ -1809,7 +1808,7 @@
       "tags": ["poke", "global"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df0a8dfc494f85ed9bbc4512cc1e5d3c.png"
     },
     {
       "slug": "yi-sun-shin",
@@ -1823,7 +1822,7 @@
       "tags": ["global"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_961378be3f498d42c25b3defd1635ad1.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_961378be3f498d42c25b3defd1635ad1.png"
     },
     {
       "slug": "yin",
@@ -1837,7 +1836,7 @@
       "tags": ["lockdown", "burst", "pick"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_ee1c12c84f49514a30e405fb5c617796.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_ee1c12c84f49514a30e405fb5c617796.png"
     },
     {
       "slug": "yu-zhong",
@@ -1851,7 +1850,7 @@
       "tags": ["selfheal", "aoecc"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9823ce4fe5eb89c0082b24f6d5ea67f6.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9823ce4fe5eb89c0082b24f6d5ea67f6.png"
     },
     {
       "slug": "yve",
@@ -1865,7 +1864,7 @@
       "tags": ["poke", "aoecc", "teamfightult"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d9b0a1d92b1c4b3643d6332fd66aa8e6.png"
     },
     {
       "slug": "zetian",
@@ -1879,7 +1878,7 @@
       "tags": ["poke"],
       "confiance": "low",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8d965f05f84621a51f799aeb8fb5f4c4.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8d965f05f84621a51f799aeb8fb5f4c4.png"
     },
     {
       "slug": "zhask",
@@ -1893,7 +1892,7 @@
       "tags": ["poke", "splitpush"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_d8f170087cb2d5b71bb22a0a4664a927.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_d8f170087cb2d5b71bb22a0a4664a927.png"
     },
     {
       "slug": "zhuxin",
@@ -1907,7 +1906,7 @@
       "tags": ["aoecc", "lockdown"],
       "confiance": "medium",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_595f85bc90df3889c711c6b1f02dc02d.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_595f85bc90df3889c711c6b1f02dc02d.png"
     },
     {
       "slug": "zilong",
@@ -1921,7 +1920,7 @@
       "tags": ["splitpush", "dash"],
       "confiance": "high",
       "aVerifier": false,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9db57da4f0daef6d432676e4f19101ed.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9db57da4f0daef6d432676e4f19101ed.png"
     },
     {
       "slug": "obsidia",
@@ -1935,7 +1934,7 @@
       "tags": [],
       "confiance": "low",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_9c3daef5625bfade5c4cb8a219845dd3.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_9c3daef5625bfade5c4cb8a219845dd3.png"
     },
     {
       "slug": "sora",
@@ -1949,7 +1948,7 @@
       "tags": [],
       "confiance": "low",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_8143d7bbd4318d7c699908e808de885e.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_8143d7bbd4318d7c699908e808de885e.png"
     },
     {
       "slug": "marcel",
@@ -1963,7 +1962,7 @@
       "tags": [],
       "confiance": "low",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_df7603c292198bf4aa7b551d401ea5c1.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_df7603c292198bf4aa7b551d401ea5c1.png"
     },
     {
       "slug": "hirara",
@@ -1977,7 +1976,21 @@
       "tags": [],
       "confiance": "low",
       "aVerifier": true,
-      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_16_1235_1/100_71224844b111f09367df00e4f9b97753.png"
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_71224844b111f09367df00e4f9b97753.png"
+    },
+    {
+      "slug": "dori",
+      "nom": "Dori",
+      "roles": ["Mage"],
+      "lanes": ["mid"],
+      "degats": "M",
+      "portee": "L",
+      "difficulte": 2,
+      "profil": {"cc": 2, "mobilite": 1, "resistance": 0, "engage": 0, "protection": 0, "burst": 1, "sustain": 0, "early": 1, "mid": 2, "late": 2},
+      "tags": ["poke"],
+      "confiance": "low",
+      "aVerifier": true,
+      "image": "https://akmweb.youngjoygame.com/web/svnres/img/test/homepage_2_2_38_1258_1/100_85508d0fc419b16bc58e9e52db4ff44f.png"
     }
   ],
   "combos": [
