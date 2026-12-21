@@ -11,6 +11,7 @@ import { AVerifier, HeroAvatar, TierBadge } from "@/components/ui";
 import { useData } from "@/lib/client/data";
 import { personal, usePersonal } from "@/lib/client/store";
 import { latestSnapshot, type Model } from "@/lib/data/model";
+import { DEFAULT_PERIOD } from "@/lib/data/views";
 import { computeTiers } from "@/lib/engine/tier";
 import { matchup, normScore } from "@/lib/engine/draft";
 import { COACHING_META, META_PAR_ROLE, aVerifierDe, texteDe, type CoachingRole, type Point } from "@/data/reference/coaching";
@@ -74,7 +75,7 @@ export function CoachingRoleView({ role }: { role: CoachingRole }) {
 
   // Tiers actuels (stats synchronisées, Mythical Glory+ si disponible)
   const tierMap = useMemo(() => {
-    const snap = latestSnapshot(model, "mythical_glory", "7d").stats.length ? latestSnapshot(model, "mythical_glory", "7d") : latestSnapshot(model, "all", "7d");
+    const snap = latestSnapshot(model, "mythical_glory", DEFAULT_PERIOD).stats.length ? latestSnapshot(model, "mythical_glory", DEFAULT_PERIOD) : latestSnapshot(model, "all", DEFAULT_PERIOD);
     return Object.fromEntries(computeTiers(snap.stats).map((t) => [t.slug, t.tier]));
   }, [model]);
   const metaHeroes = (META_PAR_ROLE[role.id] ?? []).map((slug) => model.heroBySlug.get(slug)).filter((h): h is Hero => !!h);

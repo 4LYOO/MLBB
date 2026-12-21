@@ -37,7 +37,7 @@ export interface HistoryFile {
 
 /** Rangs et périodes conservés dans l'historique (taille maîtrisée pour mobile). */
 export const HISTORY_RANKS: Rank[] = ["all", "mythic", "mythical_glory"];
-export const HISTORY_PERIODS: Period[] = ["7d"];
+export const HISTORY_PERIODS: Period[] = ["3d", "7d"];
 export const HISTORY_MAX_CAPTURES = 90;
 
 export function historyToPackages(h: HistoryFile): unknown[] {
